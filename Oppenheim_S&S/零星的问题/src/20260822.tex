@@ -1,0 +1,184 @@
+\documentclass[acmsmall,screen,nonacm]{acmart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xeCJK}
+
+\setCJKmainfont{FandolSong-Regular}[
+    BoldFont=FandolSong-Bold,
+    ItalicFont=FandolKai-Regular
+]
+\setCJKsansfont{FandolHei-Regular}[
+    BoldFont=FandolHei-Bold,
+    ItalicFont=FandolKai-Regular
+]
+\setCJKmonofont{FandolFang-Regular}
+\graphicspath{{./}}
+
+\settopmatter{
+    printacmref=false,
+    printccs=false,
+    printfolios=true
+}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\title{信号与系统中的两个疑问}
+\subtitle{理想微分环节与系统模拟框图}
+\author{课程笔记}
+\affiliation{%
+    \institution{Signals and Systems}
+    \country{China}
+}
+\email{}
+
+\begin{abstract}
+本文讨论信号与系统课程中的两个问题：理想纯微分环节为何不能物理实现，以及一阶微分方程对应的模拟框图如何构造。针对框图问题，分别给出两种中间变量方法和直接积分法，并比较其等价关系、初始条件与一般性。
+\end{abstract}
+
+\keywords{信号与系统，微分环节，模拟框图，中间变量，直接积分法}
+
+\begin{document}
+
+\maketitle
+
+\section{关于为什么没有理想微分环节的问题}
+
+关于为什么没有纯微分环节，其本质我认为还是课上讨论的
+\textbf{不存在理想的纯微分器件}，物理世界不允许。
+
+理想微分环节的传递函数为
+\[
+G(s)=s.
+\]
+其幅频特性为
+\[
+\lvert G(\mathrm{j}\omega)\rvert=\omega,
+\]
+这意味着随着信号频率 $\omega$ 趋近于无穷大，系统的增益也将趋近于无穷大。
+
+受限于：
+\begin{enumerate}
+    \item \textbf{物理量的有限性：}物理器件的带宽和输出功率都是有限的，不可能提供无限大的增益或瞬时无穷大的能量。
+    \item \textbf{因果性与相对阶限制：}任何物理可实现的连续系统，其传递函数的分母阶数（极点数）必须大于或等于分子阶数（零点数），即相对阶 $r\geq 0$。纯微分环节 $G(s)=s$ 的零点数多于极点数，违背了物理系统的因果律。
+\end{enumerate}
+
+其次才是工程问题，即：
+\begin{enumerate}
+    \item 高频噪声问题；
+    \item 硬件饱和与振荡。
+\end{enumerate}
+
+\section{关于框图题目}
+
+\textbf{例 4：}已知系统微分方程为
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}r(t)+a_0r(t)
+=b_0e(t)+b_1\frac{\mathrm{d}}{\mathrm{d}t}e(t),
+\]
+试画出其模拟框图。
+
+\subsection{设中间变量的方法}
+
+原方程为
+\[
+\dot r+a_0r=b_0e+b_1\dot e.
+\]
+
+\subsubsection{方法一：令 \texorpdfstring{$x=r-b_1e$}{x = r - b1e}}
+
+由
+\[
+\dot x=\dot r-b_1\dot e=b_0e-a_0r
+\]
+可得
+\[
+\boxed{
+\begin{cases}
+\dot x=b_0e-a_0r,\\
+r=x+b_1e.
+\end{cases}}
+\]
+
+即积分器输入为 $b_0e-a_0r$，输出为 $x$。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../assets/intermediate_variable_method_1.pdf}
+    \caption{中间变量方法一框图}
+    \Description{输入信号与输出反馈经过加权求和后进入积分器，积分器输出中间变量 x，并与输入的前馈项相加得到输出 r。}
+    \label{fig:intermediate-method-1}
+\end{figure}
+
+\subsubsection{方法二：令 \texorpdfstring{$\dot q+a_0q=e$}{q' + a0q = e}}
+
+即
+\[
+\dot q=e-a_0q.
+\]
+取
+\[
+r=b_1\dot q+b_0q,
+\]
+消去 $\dot q$，得到
+\[
+\boxed{
+\begin{cases}
+\dot q=e-a_0q,\\
+r=(b_0-a_0b_1)q+b_1e.
+\end{cases}}
+\]
+
+两种方法等价，且中间变量满足
+\[
+\boxed{x=(b_0-a_0b_1)q}
+\]
+（零状态下；退化情形 $b_0-a_0b_1=0$ 另论）。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../assets/intermediate_variable_method_2.pdf}
+    \caption{中间变量方法二框图}
+    \Description{输入信号与中间变量 q 的反馈项经过求和后进入积分器，积分器输出 q，再由 q 与输入信号的加权和得到输出 r。}
+    \label{fig:intermediate-method-2}
+\end{figure}
+
+\subsection{直接积分法}
+
+原微分方程为
+\[
+\dot r(t)+a_0r(t)=b_0e(t)+b_1\dot e(t).
+\]
+移项并积分，得到
+\[
+r(t)=b_1e(t)+\int\bigl[b_0e(t)-a_0r(t)\bigr] \,\mathrm{d}t.
+\]
+
+根据积分关系可以直接画出模拟框图，如图~\ref{fig:direct-integration} 所示。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{../assets/direct_integration_diagram.pdf}
+    \caption{直接积分法模拟框图}
+    \Description{输入信号的 b0 加权项与输出信号的负 a0 反馈项进入积分器，积分结果再与输入信号的 b1 前馈项相加得到输出 r。}
+    \label{fig:direct-integration}
+\end{figure}
+
+\subsection{进一步疑问}
+
+\begin{enumerate}
+    \item 关于变量替换：变量替换有多种方法，框图本身不唯一。
+    \item 关于积分的初值问题：教材认为框图默认采用零初始条件，因此方程两边同时积分并不会带来初值问题。
+    \item 关于方法的一般性：对于一般方程
+    \[
+    L_1(D)r(t)=L_2(D)e(t),
+    \]
+    这里只需要满足
+    \[
+    \deg L_2(D)<\deg L_1(D),
+    \]
+    则输出变量 $r$ 可以表示为输入和输出的有限阶积分的线性组合，即可以用模拟框图表示。
+\end{enumerate}
+
+综上，中间变量的替换方式本身不唯一，那么直接积分的方法是否正确？
+
+\end{document}

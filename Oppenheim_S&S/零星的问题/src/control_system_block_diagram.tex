@@ -1,0 +1,52 @@
+\documentclass[tikz,border=8pt]{standalone}
+
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\graphicspath{{../assets/}}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Latex,
+    line/.style={draw, line width=0.85pt, -{Latex[length=2.5mm,width=1.7mm]}},
+    branch/.style={circle, fill, inner sep=1.35pt},
+    sum/.style={circle, draw, line width=0.85pt, minimum size=9mm, inner sep=0pt},
+    block/.style={draw, line width=0.85pt, minimum width=16mm, minimum height=10mm},
+    signal/.style={font=\small, fill=white, inner sep=1.2pt},
+    coefficient/.style={font=\small, fill=white, inner sep=1.2pt}
+]
+    \node[sum] (sum1) at (0,0) {$\Sigma$};
+    \node[block, right=18mm of sum1] (int1) {$\dfrac{1}{s}$};
+    \node[block, right=25mm of int1] (int2) {$\dfrac{1}{s}$};
+    \node[sum, right=42mm of int2] (sum2) {$\Sigma$};
+
+    \coordinate (input) at ($(sum1.west)+(-18mm,0)$);
+    \coordinate (output) at ($(sum2.east)+(18mm,0)$);
+
+    \draw[line] (input) -- node[signal, above] {$f(t)$} (sum1.west);
+    \draw[line] (sum1.east) -- node[signal, above] {$x''(t)$} (int1.west);
+    \draw[line] (int1.east) -- node[signal, above] {$x'(t)$} coordinate[pos=0.55] (xp) (int2.west);
+    \draw[line] (int2.east) -- node[signal, above] {$x(t)$} coordinate[pos=0.55] (x) ++(12mm,0) coordinate (xright);
+    \draw[line] (sum2.east) -- node[signal, above] {$y(t)$} (output);
+
+    \node[font=\scriptsize] at ($(sum1.west)+(-3.2mm,3.3mm)$) {$+$};
+    \node[font=\scriptsize] at ($(sum1.south)+(-2.5mm,-3.0mm)$) {$-$};
+    \node[font=\scriptsize] at ($(sum1.south)+(2.5mm,-3.0mm)$) {$-$};
+
+    \node[branch] (xddot-branch) at ($(sum1.east)!0.52!(int1.west)$) {};
+    \node[branch] (xp-branch) at (xp) {};
+    \node[branch] (x-branch) at (x) {};
+
+    \coordinate (b2-track) at ($(xddot-branch)+(0,18mm)$);
+    \draw[line] (xddot-branch) -- (b2-track)
+        -- node[coefficient, above] {$b_2$} (sum2.center |- b2-track)
+        -- (sum2.north);
+    \draw[line] (xp-branch) -- ++(0,11mm)
+        -- node[coefficient, above] {$b_1$} ($(sum2.west)+(-9mm,11mm)$)
+        -- ++(0,-11mm) -- (sum2.west);
+    \draw[line] (xright) |- node[coefficient, pos=0.72] {$b_0$} (sum2.south);
+
+    \draw[line] (xp-branch) -- ++(0,-12mm)
+        -| node[coefficient, pos=0.25] {$a_1$} ($(sum1.south)+(-2.5mm,0)$);
+    \draw[line] (x-branch) -- ++(0,-22mm) -| node[coefficient, pos=0.25] {$a_0$} ($(sum1.south)+(2.5mm,0)$);
+\end{tikzpicture}
+\end{document}
