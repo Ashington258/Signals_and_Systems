@@ -1,7 +1,10 @@
 /ignoretest
-Exam_paper/华中师范信号真题+参考解析/2025年华中师范大学838真题讲解.mp4
+databese/华中师范838/2025年华中师范大学838真题讲解.mp4
 信号与系统 (2).zip
 
 # 超过 GitHub 100MB 限制的大文件
 Oppenheim_S&S/courseware/带笔记讲义（合并至3.9）.pdf
 Oppenheim_S&S/courseware/讲义笔记（1.1-4.8）.pdf
+
+# 作业提取产物：PDF/ 约 155 MB，且可由 作业提取/ 下的脚本随时重建，默认不入库
+Oppenheim_S&S/courseware/作业提取/PDF/

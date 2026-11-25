@@ -1,0 +1,6 @@
+# Manual corrections for _extract.ps1. Tab separated: <file name in courseware>\t<start page>\t<end page>\t<note>
+# Anything listed here wins over the automatic scan.
+# The two merged handbooks contain the homework of every lecture inside a long PDF, and the
+# OCR sometimes misses their bold headline -> pin them explicitly.
+带笔记讲义（合并至3.9）.pdf	268	269	verified: 3.9.6 作业
+讲义笔记（1.1-4.8）.pdf	360	360	verified: 4.7.9 作业

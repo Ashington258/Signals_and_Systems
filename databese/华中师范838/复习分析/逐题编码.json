@@ -1,0 +1,3354 @@
+{
+  "topics": {
+    "A": "信号基础、冲激与波形变换",
+    "B": "系统性质判断",
+    "C": "连续卷积与时域LTI关系",
+    "D": "连续傅里叶变换与傅里叶级数",
+    "E": "连续频响、滤波与无失真",
+    "F": "采样、带宽与调制",
+    "G": "拉普拉斯、ROC、零极点与系统函数",
+    "H": "初始条件、微分方程响应与响应分解",
+    "I": "离散序列、周期与卷积",
+    "J": "离散时间傅里叶变换DTFT",
+    "K": "Z变换、差分方程与离散系统函数"
+  },
+  "questions": [
+    {
+      "year": 2012,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 24,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "乘阶跃系统的线性、时不变、因果性",
+      "source": "../md/2012.md",
+      "source_excerpt": "1、系统 $r ( t ) = e ( t ) u ( t )$ 是否线性 研变 ，是否因果",
+      "score": null,
+      "note": "时不变提问OCR缺字"
+    },
+    {
+      "year": 2012,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 26,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "采样间隔与时间尺度变化",
+      "source": "../md/2012.md",
+      "source_excerpt": "2、设f(t)的频谱在 $( - \\omega _ { m } ) \\sim ( + \\omega _ { m } )$ 范围内其奈奎斯特间隔为 ，f(2t)的奈奎斯特间隔为",
+      "score": null,
+      "note": "参考解析存在二倍因子问题"
+    },
+    {
+      "year": 2012,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 28,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "周期冲激串的傅里叶级数和变换",
+      "source": "../md/2012.md",
+      "source_excerpt": "3、周期单位冲激序列δf(t)=(t−kT)的傅里叶级数表示为δr(t)= ，其傅里叶变换 $F [ \\delta _ { T } ( t ) ] = \\frac { } { T } \\left( \\omega _ { 1 } = \\frac { 2 \\pi } { T } \\right)$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2012,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 30,
+      "primary": "D",
+      "tags": [
+        "D",
+        "A"
+      ],
+      "summary": "阶跃信号的傅里叶变换",
+      "source": "../md/2012.md",
+      "source_excerpt": "4、 $f ( t ) = \\int _ { - \\infty } ^ { t } \\delta ( \\tau ) d \\tau$ 的频谱F(ω)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2012,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 32,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "由H(s)求冲激响应",
+      "source": "../md/2012.md",
+      "source_excerpt": "5、已知系统函数 $H ( s ) = \\frac { 1 } { s ^ { 2 } + 3 s + 2 }$ ，则系统的冲激响应h(t)=",
+      "score": null,
+      "note": "题干未显式给ROC"
+    },
+    {
+      "year": 2012,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 34,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "傅里叶微分性质和逆变换求积分",
+      "source": "../md/2012.md",
+      "source_excerpt": "6、设h(t)的傅里叶变换为H(jω)，则 $\\int _ { - \\infty } ^ { + \\infty } j \\omega H ( j \\omega ) e ^ { j 2 \\omega } d \\omega :$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2012,
+      "question": "二",
+      "kind": "计算",
+      "line": 36,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "由输入输出积分关系识别h(t)",
+      "source": "../md/2012.md",
+      "source_excerpt": "二、已知某一LTI系统对输入激励信号e(t)零状态响应 $r _ { z i } ( t ) = \\int _ { - \\infty } ^ { t } e ^ { - ( t - \\tau ) } e ( \\tau - 2 ) d \\tau$ ，求该系统的单位冲激响应h(t)",
+      "score": null,
+      "note": "参考答案推导有错漏"
+    },
+    {
+      "year": 2012,
+      "question": "三",
+      "kind": "画图",
+      "line": 38,
+      "primary": "D",
+      "tags": [
+        "D",
+        "A"
+      ],
+      "summary": "偶对称和奇次谐波补全周期波形",
+      "source": "../md/2012.md",
+      "source_excerpt": "三、已知周期函数f(t)的前四分之一周期的波形如图1所示，若f(t)是偶函数，且只含",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2012,
+      "question": "四",
+      "kind": "计算",
+      "line": 45,
+      "primary": "H",
+      "tags": [
+        "H",
+        "G"
+      ],
+      "summary": "微分方程、初始条件与全响应",
+      "source": "../md/2012.md",
+      "source_excerpt": "四、线性时不变系统的数学模型为 $\\frac { d ^ { 2 } r ( t ) } { d t ^ { 2 } } + 3 \\frac { d r ( t ) } { d t } + 2 r ( t ) = 2 \\frac { d e ( t ) } { d t } + 6 e ( t )$ , e(t)=u(t) ,r(0-)=2，r(0-)=1，求全响应r(t)",
+      "score": null,
+      "note": "初始导数OCR丢失"
+    },
+    {
+      "year": 2012,
+      "question": "五",
+      "kind": "计算",
+      "line": 47,
+      "primary": "E",
+      "tags": [
+        "E",
+        "B"
+      ],
+      "summary": "由h(t)判断稳定性、直流响应与相位失真",
+      "source": "../md/2012.md",
+      "source_excerpt": "五、如图2所示 h(t)是一连续LTI系统的单位冲激响应，其频率响应为H(jω)",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2012,
+      "question": "六",
+      "kind": "计算",
+      "line": 56,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "H(s)、零极点、稳定/因果约束下逆变换",
+      "source": "../md/2012.md",
+      "source_excerpt": "六、设一个连续时间LTI系统的微分方程为：",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2012,
+      "question": "七",
+      "kind": "画图",
+      "line": 72,
+      "primary": "F",
+      "tags": [
+        "F",
+        "E",
+        "D"
+      ],
+      "summary": "系统框图中的频谱搬移与滤波",
+      "source": "../md/2012.md",
+      "source_excerpt": "七、如图3（a）所示系统的输入信号x(t)的频谱X(jω)如图3（b）所示，画出系统输出信号y(t)的频谱Y(jω)",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2013,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 24,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "微分器的系统性质判断",
+      "source": "../md/2013.md",
+      "source_excerpt": "1、系统激励e(t)与响应r(t)满足关系式 $r ( t ) = \\frac { d e ( t ) } { d t }$ ，是否时不变 ，是否因果",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 26,
+      "primary": "H",
+      "tags": [
+        "H",
+        "A"
+      ],
+      "summary": "微分方程的0-到0+初始跳变",
+      "source": "../md/2013.md",
+      "source_excerpt": "2、描述某 LTI 系统的微分方程为r'(t)+4r(Ar(t)=2e(t)+e(t)，已知r(0-)=1，",
+      "score": null,
+      "note": "方程与导数OCR严重缺失"
+    },
+    {
+      "year": 2013,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 30,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "sinc类信号的傅里叶变换",
+      "source": "../md/2013.md",
+      "source_excerpt": "3、 $f ( t ) = { \\frac { \\sin 4 t } { t } }$",
+      "score": null,
+      "note": "题干缺设问；由解析确认考点"
+    },
+    {
+      "year": 2013,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 32,
+      "primary": "G",
+      "tags": [
+        "G",
+        "F"
+      ],
+      "summary": "单边冲激串与采样信号的拉普拉斯变换",
+      "source": "../md/2013.md",
+      "source_excerpt": "4、冲激序列信号 $\\delta _ { T } ( t ) = \\sum _ { k = 0 } ^ { \\infty } \\delta ( t - k T )$ 的拉普拉斯变换为L[δf(t)]=. ，抽样信号",
+      "score": null,
+      "note": "采样信号参考答案需另核"
+    },
+    {
+      "year": 2013,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 36,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "虚轴极点的因果系统稳定性",
+      "source": "../md/2013.md",
+      "source_excerpt": "5、已知某因果系统的系统函数为 $H ( s ) = \\frac { s } { s ^ { 2 } + \\omega _ { 0 } ^ { 2 } }$ ，该系统是否稳定",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 38,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "带状ROC对应双边拉普拉斯逆变换",
+      "source": "../md/2013.md",
+      "source_excerpt": "6、双边拉普拉斯变换 $F ( s ) = { \\frac { 1 } { 1 - s } } + { \\frac { 1 } { s } }$ ，当其收敛域为 $0 < \\sigma < 1$ 时对应的时域信号为 f(t)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "一-7",
+      "kind": "填空",
+      "line": 40,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "余弦调制的频谱搬移",
+      "source": "../md/2013.md",
+      "source_excerpt": "7、基带信号g(t)的频谱为G(ω)，则调幅信号 $f ( t ) = g ( t ) \\cos ( \\omega _ { 0 } t )$ 的频谱为F(ω)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "一-8",
+      "kind": "填空",
+      "line": 42,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "信号平方后的奈奎斯特采样率",
+      "source": "../md/2013.md",
+      "source_excerpt": "8、已知信号f(t)的奈奎斯特采样频率为 $\\omega _ { \\circ }$ ，则 $f ^ { 2 } ( t )$ 的奈奎斯特采样频率为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "一-9",
+      "kind": "填空",
+      "line": 44,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "左右边指数信号相加的ROC",
+      "source": "../md/2013.md",
+      "source_excerpt": "9、信号 $f ( t ) = 3 e ^ { - 2 t } u ( t ) - 2 e ^ { - t } u ( - t )$ 的收敛域为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "一-10",
+      "kind": "填空",
+      "line": 46,
+      "primary": "G",
+      "tags": [
+        "G",
+        "A"
+      ],
+      "summary": "冲激缩放与阶跃的拉普拉斯变换",
+      "source": "../md/2013.md",
+      "source_excerpt": "10、 ${ x ( t ) = \\delta ( 3 t ) + u ( 3 t ) }$ 的拉普拉斯变换为X(s)= ，其收敛域为 $\\mathsf { R e } \\left\\{ s \\right\\}$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "二-1",
+      "kind": "画图",
+      "line": 50,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "反演、缩放和平移的逆向波形变换",
+      "source": "../md/2013.md",
+      "source_excerpt": "1、已知f(-2t-4)的波形如图1所示，画出f(t)的波形。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2013,
+      "question": "二-2",
+      "kind": "画图",
+      "line": 54,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "利用线性和时不变性组合输出波形",
+      "source": "../md/2013.md",
+      "source_excerpt": "2、某LTI系统当输入信号为矩形脉时输出为三角脉冲，如图2所示，",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2013,
+      "question": "三",
+      "kind": "计算",
+      "line": 64,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "由X(s)、Y(s)反求H(s)、h(t)",
+      "source": "../md/2013.md",
+      "source_excerpt": "三、当输入信号为 ${ \\boldsymbol { x } } ( t ) = { \\boldsymbol { e } } ^ { - t } { \\boldsymbol { u } } ( t )$ 时，一线性时不变系统的输出信号为",
+      "score": null,
+      "note": "按零状态关系处理需核条件"
+    },
+    {
+      "year": 2013,
+      "question": "四",
+      "kind": "计算",
+      "line": 66,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D",
+        "C"
+      ],
+      "summary": "理想低通滤波与无失真条件",
+      "source": "../md/2013.md",
+      "source_excerpt": "四、已知理想低通滤波器的冲激响应为 $h ( t ) = \\frac { \\sin \\omega _ { c } t } { \\pi t }$ ，输入信号为 $x ( t ) = \\frac { \\sin \\omega _ { c } t } { \\pi t }$ ，求滤波器的输出y(t)，并说明什么情况下输出有失真",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2013,
+      "question": "五",
+      "kind": "计算",
+      "line": 67,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "系统框图转系统函数与微分方程",
+      "source": "../md/2013.md",
+      "source_excerpt": "五、某因果LTI系统如图4所示，写出该系统输入x(t)和输出y(t)之间的微分方程。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2013,
+      "question": "六",
+      "kind": "计算",
+      "line": 71,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D",
+        "E"
+      ],
+      "summary": "Hilbert支路及调制系统的频谱作图",
+      "source": "../md/2013.md",
+      "source_excerpt": "六、如图5所示，信号 g(t)的频谱G(ω)受限于 $- \\omega _ { { _ m } } \\sim + \\omega _ { { _ m } }$ 之间， $\\omega _ { \\circ } \\gg \\omega _ { m }$ $H \\left( j \\omega \\right) = - j s \\mathrm { g n } ( \\omega )$ 。设ν(t)的频谱K(ω)，写出V(ω)的表达式，并画出其图形",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2014,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 24,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "含反转输入的系统性质判断",
+      "source": "../md/2014.md",
+      "source_excerpt": "1、系统激励x(t)与响应y(t)满足关系式 $y ( t ) = x ( t - 2 ) + \\alpha ( 2 - t )$ ，该系统是否线性，是否时不变，是否因果，是否稳定",
+      "score": null,
+      "note": "第二项OCR为alpha，参考解析按x处理"
+    },
+    {
+      "year": 2014,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 26,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "串并联系统总冲激响应",
+      "source": "../md/2014.md",
+      "source_excerpt": "2、图1所示系统中各子系统的冲激响应分别为(t)=u(t)，(t)=δ(t-1)，",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2014,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 33,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "双冲激的傅里叶变换",
+      "source": "../md/2014.md",
+      "source_excerpt": "3、 $\\boldsymbol { x } ( t ) = \\delta ( t + 1 ) + \\delta ( t - 1 )$ 的傅里叶变换X(jω)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2014,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 35,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "复指数的傅里叶变换",
+      "source": "../md/2014.md",
+      "source_excerpt": "4、信号 $x ( t ) = 2 e ^ { j \\omega _ { 0 } t }$ 的傅里叶变换X(jω)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2014,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 37,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "微分对采样带宽的影响",
+      "source": "../md/2014.md",
+      "source_excerpt": "5、信号x(t)的奈奎斯特采样频率为 $\\omega _ { 0 }$ ，则 $\\frac { d { \\boldsymbol x } ( t ) } { d t }$ 的奈奎斯特采样频率为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2014,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 39,
+      "primary": "G",
+      "tags": [
+        "G",
+        "A"
+      ],
+      "summary": "冲激与阶跃之和的拉普拉斯变换",
+      "source": "../md/2014.md",
+      "source_excerpt": "$\\boldsymbol { x } ( t ) = \\boldsymbol { \\delta } ( t ) + \\boldsymbol { u } ( t )$ 的拉普拉斯变换为X(s)= ，其收敛域为 ${ \\sf R e } \\left\\{ s \\right\\}$",
+      "score": null,
+      "note": "题号6在OCR中缺失"
+    },
+    {
+      "year": 2014,
+      "question": "一-7",
+      "kind": "填空",
+      "line": 41,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "框图转微分方程",
+      "source": "../md/2014.md",
+      "source_excerpt": "7、某因果LTI系统如图2所示，该系统输入x(t)和输出y(t)之间的微分方程为",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2014,
+      "question": "二-1",
+      "kind": "画图",
+      "line": 48,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "已知一组输入输出求组合输出",
+      "source": "../md/2014.md",
+      "source_excerpt": "（1）某LTI系统当输入信号为矩形脉冲时，输出为三角脉冲，如图3所示。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2014,
+      "question": "二-2",
+      "kind": "画图",
+      "line": 64,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "两sinc乘积的频谱卷积作图",
+      "source": "../md/2014.md",
+      "source_excerpt": "(2) 已知信号 $x ( t ) = \\frac { \\sin ( \\pi t ) \\sin ( \\frac { \\pi t } { 2 } ) } { \\pi t ^ { 2 } }$ ，画出其傅里叶变换X(jω)的波形",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2014,
+      "question": "三",
+      "kind": "计算",
+      "line": 66,
+      "primary": "G",
+      "tags": [
+        "G",
+        "E"
+      ],
+      "summary": "由频响写微分方程并求h(t)",
+      "source": "../md/2014.md",
+      "source_excerpt": "三、某因果稳定LTI系统的频响函数为 $H ( j \\omega ) = \\frac { j \\omega + 4 } { 6 - \\omega ^ { 2 } + 5 j \\omega }$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2014,
+      "question": "四",
+      "kind": "计算",
+      "line": 72,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D",
+        "E"
+      ],
+      "summary": "平方调制、带通滤波和频谱图",
+      "source": "../md/2014.md",
+      "source_excerpt": "四、如图5所示的非线性幅度调制系统，信号与载波的和信号经过平方运算后送入带通滤波器得到调幅信号。x(t)的频谱如图6所示，画出y(t)的频谱波形。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2014,
+      "question": "五",
+      "kind": "计算",
+      "line": 81,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "零极点、直流增益、ROC、h(t)与输出",
+      "source": "../md/2014.md",
+      "source_excerpt": "五、某稳定LTI系统的系统函数H(s)是有理的，其零极点分布图如图7所示，当输入x(t)=3时，输出 y(t)=-1",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2015,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 24,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "时间反转/变换系统的四性质",
+      "source": "../md/2015.md",
+      "source_excerpt": "1、系统激励x(t)与响应y(t)满足关系式y(t)=x(t2)+(2-t)，该系统是否无记忆，是否线性 是否因果 ，是否稳定 ，猪",
+      "score": null,
+      "note": "输入自变量OCR不清"
+    },
+    {
+      "year": 2015,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 26,
+      "primary": "H",
+      "tags": [
+        "H",
+        "G"
+      ],
+      "summary": "全响应、零输入和零状态响应",
+      "source": "../md/2015.md",
+      "source_excerpt": "2、给定系统微分方程d2y(t) $\\stackrel { \\wedge } { \\prime } ( t ) = \\frac { d x ( t ) } { d t } + 3 x ( t )$ ，若x(t)=u(t),dt2",
+      "score": null,
+      "note": "微分方程OCR严重缺失"
+    },
+    {
+      "year": 2015,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 30,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "尺度变化后不混叠采样周期",
+      "source": "../md/2015.md",
+      "source_excerpt": "3、x(t)为一带限信号，当 $\\left| \\omega \\right| > 1 0 0 \\pi$ 时， $\\big | X \\big ( j \\omega \\big ) \\big | = 0$ ，现对 $y ( t ) = x ( 5 t + 2 )$ 进行理想冲激串采样得到 $y _ { p } ( t ) = \\sum _ { n = - \\infty } ^ { + \\infty } y ( n T ) \\delta ( t - n T )$ ，为了能从 $y _ { p } ( t )$ 中恢复出y(t)，采样周期T应满足条件为",
+      "score": null,
+      "note": "参考解析采样不等号需纠正"
+    },
+    {
+      "year": 2015,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 32,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D"
+      ],
+      "summary": "sinc乘积形成的滤波器对谐波的响应",
+      "source": "../md/2015.md",
+      "source_excerpt": "4、某LTI系统的冲激响应为 $h ( t ) = \\frac { \\sin ( \\pi t ) } { \\pi t ^ { 2 } } \\sin ( 2 \\pi t )$ ，则当输入信号为${ \\boldsymbol x } ( t ) = 1 + \\cos ( 2 \\pi t ) + \\sin ( 5 \\pi t )$ 时，系统的输出为y(t)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2015,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 34,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "由输入输出反求系统函数、微分方程和h(t)",
+      "source": "../md/2015.md",
+      "source_excerpt": "5、某LTI系统当输入为 $\\scriptstyle x ( t ) = { \\left[ e ^ { - 2 t } + e ^ { - 3 t } \\right] } u ( t )$ 时，输出为 $y ( t ) = \\big [ 2 e ^ { - t } - 2 e ^ { - 4 t } \\big ] u ( t )$ ，则该系统输入x(t)与输出y(t)间的微分方程为 ，系统的冲激响应为h(t)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2015,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 36,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "微分后信号的奈奎斯特率",
+      "source": "../md/2015.md",
+      "source_excerpt": "6、信号x(t)的奈奎斯特采样频率为ω。，则 $\\omega _ { \\circ }$ $\\frac { d x ( t ) } { d t }$ 的奈奎斯特采样频率为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2015,
+      "question": "一-7",
+      "kind": "填空",
+      "line": 38,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "右边信号的拉普拉斯ROC",
+      "source": "../md/2015.md",
+      "source_excerpt": "7、x(t)的拉普拉斯变换为 $X ( s ) = { \\frac { 3 ( s + 2 ) } { ( s + 5 ) ( s + 1 ) } }$ ，若x(t)为右边信号，则X(s)的收敛域为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2015,
+      "question": "二-1",
+      "kind": "画图",
+      "line": 42,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "波形与冲激相乘的抽样作图",
+      "source": "../md/2015.md",
+      "source_excerpt": "1、x(t)的波形如图1所示， $y ( t ) = x ( t ) \\biggl [ \\delta ( t + { \\frac { 3 } { 2 } } ) - \\delta ( t - { \\frac { 3 } { 2 } } ) \\biggr ]$ ，画出y(t)的波形。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2015,
+      "question": "二-2",
+      "kind": "画图",
+      "line": 47,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "输入分解为平移叠加求输出",
+      "source": "../md/2015.md",
+      "source_excerpt": "2、某LTI系统，当输入为如图所示的信号 $x _ { 1 } ( t )$ 时，其输出信号 $y _ { 1 } ( t )$ 的波形如图",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2015,
+      "question": "三",
+      "kind": "计算",
+      "line": 60,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "信号与多个移位冲激的卷积",
+      "source": "../md/2015.md",
+      "source_excerpt": "三、已知 $x ( t ) = \\left\\{ { \\begin{array} { l l } { t + 1 , } & { 0 \\leq t \\leq 1 } \\\\ { 2 - t , } & { 1 \\leq t \\leq 2 } \\\\ { 0 , } & { \\quad { \\mathrm { ~ \\# ~ } } / { \\mathrm { t } } { \\mathrm { ~ \\# } } } \\end{array} } \\right.$ $h ( t ) = \\delta \\left( t + 2 \\right) + 2 \\delta \\left( t + 1 \\right)$ ，求 $y ( t ) = x ( t ) \\cdot h ( t )$",
+      "score": null,
+      "note": "OCR乘号与卷积号需核"
+    },
+    {
+      "year": 2015,
+      "question": "四",
+      "kind": "计算",
+      "line": 62,
+      "primary": "E",
+      "tags": [
+        "E"
+      ],
+      "summary": "全通系统对余弦的特征函数响应",
+      "source": "../md/2015.md",
+      "source_excerpt": "四、某LTI系统的频率响应为 $H { \\left( j \\omega \\right) } = \\frac { 5 - j \\omega } { 5 + j \\omega }$ ，若输入信号为x(t)=cos(5t)，求系统输出信号y(t)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2015,
+      "question": "五",
+      "kind": "计算",
+      "line": 64,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "依据因果稳定、积分性和初值条件构造H(s)",
+      "source": "../md/2015.md",
+      "source_excerpt": "五、一个冲激响应为h(t)、系统函数H(s)的因果稳定的LTI系统，已知H(s)是有理的，且：",
+      "score": null,
+      "note": "高综合度"
+    },
+    {
+      "year": 2015,
+      "question": "六",
+      "kind": "计算",
+      "line": 76,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "回波冲激串、几何级数、系统函数与ROC",
+      "source": "../md/2015.md",
+      "source_excerpt": "六、在长途电话通信中，由于被传输的信号在接收端被反射，有时会遇到回波，回波又经线路被送回来，再次在反射端被发射返回到接收端。该过程可用图3所示的单位冲激响应来仿真，图中假定只接收到个回波。参数T为为通信信道的单向传播时间，参数α表示发送端与接收端间的幅度衰减。求该系统的系统函数H(s)及其收敛域。",
+      "score": null,
+      "note": "回波个数描述OCR缺失"
+    },
+    {
+      "year": 2017,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 22,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "含反转输入的无记忆、线性、因果、稳定判断",
+      "source": "../md/2017.md",
+      "source_excerpt": "1、系统激励x(t)与响应y(t)满足关系式y(t)=x(t-2)+x(2-t)，该系统是否无记忆，是否线性 ，是否因果 ，是否稳定",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2017,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 24,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "阶跃响应求h(t)，再用叠加求新响应",
+      "source": "../md/2017.md",
+      "source_excerpt": "2、某LTI系统，当激励为x(t)=u(t)时的零状态响应为 $y _ { 1 } ( t ) = e ^ { - a t } u ( t )$ ，则当激励为$\\boldsymbol { x } _ { 2 } ( t ) = \\boldsymbol { u } ( t ) + \\delta ( t )$ )时的零状态响应为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2017,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 26,
+      "primary": "H",
+      "tags": [
+        "H"
+      ],
+      "summary": "微分方程初始跳变",
+      "source": "../md/2017.md",
+      "source_excerpt": "3、给定系统微分方程2y(t)+3)+4y(t)=x(t)，y(0−)=1，y(0−)=1，x(t)=u(t),则y(0+)= , y(0+)=",
+      "score": null,
+      "note": "方程与导数OCR缺失"
+    },
+    {
+      "year": 2017,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 28,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D",
+        "C"
+      ],
+      "summary": "含时移sinc信号通过理想低通",
+      "source": "../md/2017.md",
+      "source_excerpt": "4、LTI系统的冲激响应为 $h ( t ) = \\frac { \\sin ( 4 ( t - 1 ) ) } { \\pi ( t - 1 ) }$ ，当系统的激励为 $x ( t ) = { \\frac { \\sin ( 4 ( t + 1 ) ) } { \\pi ( t + 1 ) } }$ 时的零状态响应为y(t)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2017,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 30,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "由H(s)识别低通滤波特性",
+      "source": "../md/2017.md",
+      "source_excerpt": "5、系统的函数为 $H ( s ) = { \\frac { 1 } { ( s + 1 ) ( s + 3 ) } }$ $R E \\left\\{ S \\right\\} > - 1$ ，则该系统的滤波特性为（低通、高通、带通、带阻)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2017,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 32,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "平方信号的采样率",
+      "source": "../md/2017.md",
+      "source_excerpt": "6、x(t)的奈奎斯特采样频率为 $\\omega _ { 0 }$ ，则 $x ^ { 2 } ( t )$ 的奈奎斯特采样频率为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2017,
+      "question": "一-7",
+      "kind": "填空",
+      "line": 34,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D",
+        "B"
+      ],
+      "summary": "由频谱对称性判断h(t)实偶性与因果性",
+      "source": "../md/2017.md",
+      "source_excerpt": "7、理想低通滤波器的频率响应如图1所示，该滤波器的冲激响应是 (实函数还是复函数)，是 (奇函数还是偶函数)，是 (因果的还是非因",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2017,
+      "question": "二-1",
+      "kind": "画图",
+      "line": 43,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D",
+        "E"
+      ],
+      "summary": "调制滤波系统的频谱图",
+      "source": "../md/2017.md",
+      "source_excerpt": "1、如图2（a）所示的LTI系统，输入信号x(t)的频谱X(jω)如图2（b）所示，画出信号y(t)的频谱Y(jω)。",
+      "score": null,
+      "note": "框图可能在OCR中缺图"
+    },
+    {
+      "year": 2017,
+      "question": "二-2",
+      "kind": "画图",
+      "line": 49,
+      "primary": "D",
+      "tags": [
+        "D",
+        "A"
+      ],
+      "summary": "偶对称、半波反对称补全波形",
+      "source": "../md/2017.md",
+      "source_excerpt": "2、周期函数x(t)前四分之一的波形如图3所示，若x(t)是偶函数，且只含有奇次谐波，画出x(t)在一个周期（0<t<T）的波形。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2017,
+      "question": "二-3",
+      "kind": "计算",
+      "line": 54,
+      "primary": "G",
+      "tags": [
+        "G",
+        "E"
+      ],
+      "summary": "由输入输出求频响、h(t)和微分方程",
+      "source": "../md/2017.md",
+      "source_excerpt": "3、某LTI系统当激励源为 $\\scriptstyle x ( t ) = \\left( e ^ { - t } + e ^ { - 3 t } \\right) u ( t )$ 时的零状态响应为$y ( t ) = \\left( 2 e ^ { - t } - 2 e ^ { - 2 t } \\right) u ( t )$ ，求该系统的频率响应、冲激响应及微分方程。4、如图4所示的零极点分布图，在表1中写出对应的收敛域。",
+      "score": null,
+      "note": "原材料未单列计算题标题"
+    },
+    {
+      "year": 2017,
+      "question": "二-4",
+      "kind": "计算",
+      "line": 54,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "零极点与信号支撑条件限定ROC",
+      "source": "../md/2017.md",
+      "source_excerpt": "3、某LTI系统当激励源为 $\\scriptstyle x ( t ) = \\left( e ^ { - t } + e ^ { - 3 t } \\right) u ( t )$ 时的零状态响应为$y ( t ) = \\left( 2 e ^ { - t } - 2 e ^ { - 2 t } \\right) u ( t )$ ，求该系统的频率响应、冲激响应及微分方程。4、如图4所示的零极点分布图，在表1中写出对应的收敛域。",
+      "score": null,
+      "note": "题4与题3在同一OCR行；依赖插图"
+    },
+    {
+      "year": 2017,
+      "question": "二-5",
+      "kind": "计算",
+      "line": 60,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "因果、极点、常量响应和初值构造H(s)",
+      "source": "../md/2017.md",
+      "source_excerpt": "5、已知某LTI系统的下列信息，求系统函数H(s)",
+      "score": null,
+      "note": "题设常量输入与ROC兼容性需核"
+    },
+    {
+      "year": 2020,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 22,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "冲激卷积的时移",
+      "source": "../md/2020.md",
+      "source_excerpt": "1、f(t)\\*δ(t+2)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 24,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "含时间系数与x(0)的系统性质",
+      "source": "../md/2020.md",
+      "source_excerpt": "2、系统激励x(t)与响应y(t)满足关系式y(t)=tx(+x(t)+3x(0)，判断该系统的线性、时不变性 考研",
+      "score": null,
+      "note": "题干OCR缺失"
+    },
+    {
+      "year": 2020,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 26,
+      "primary": "D",
+      "tags": [
+        "D",
+        "C"
+      ],
+      "summary": "两sinc卷积对应频谱相乘",
+      "source": "../md/2020.md",
+      "source_excerpt": "3、已知 $x ( t ) = { \\frac { \\sin 1 0 0 \\pi t } { \\pi t } } * { \\frac { \\sin 5 0 \\pi t } { \\pi t } }$",
+      "score": null,
+      "note": "题干缺设问；由解析确认考点"
+    },
+    {
+      "year": 2020,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 28,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "时间扩展后的采样周期",
+      "source": "../md/2020.md",
+      "source_excerpt": "4、已知x(t)的最大频率为 $\\omega _ { m }$ 学 $x ( \\frac { t } { 2 } )$ 进行采样，则要求不混叠时最大周期 $T _ { \\mathbf { m a x } }$ 二",
+      "score": null,
+      "note": "题干与解析出现t/2和t/4不一致"
+    },
+    {
+      "year": 2020,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 30,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "阶跃响应求h(t)后与输入卷积",
+      "source": "../md/2020.md",
+      "source_excerpt": "5、已知单位阶跃响应g(t)=u(t)-u(t-3)，输入信号 $x ( t ) = { \\frac { \\sin \\pi t } { t } }$ ，则零状态响应y(t)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 32,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "sinc余弦调制的频谱",
+      "source": "../md/2020.md",
+      "source_excerpt": "6、已知 $\\scriptstyle x ( t ) = { \\frac { \\sin t } { t } } \\cos ( \\omega _ { 0 } t )$ ，求X(jω)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "一-7",
+      "kind": "填空",
+      "line": 34,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "频谱实部与时域偶部关系",
+      "source": "../md/2020.md",
+      "source_excerpt": "7、已知 $\\frac { 1 } { 2 \\pi } \\int _ { - \\infty } ^ { \\infty } \\operatorname { R e } \\big \\{ X ( j \\omega ) \\big \\} e ^ { j \\omega _ { 0 } t } d \\omega = \\left| t \\right| e ^ { \\left| t \\right| }$ ，求X(jω)=",
+      "score": null,
+      "note": "题干指数符号和设问条件需核"
+    },
+    {
+      "year": 2020,
+      "question": "一-8",
+      "kind": "填空",
+      "line": 36,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "周期信号实部、偶部对应级数系数",
+      "source": "../md/2020.md",
+      "source_excerpt": "8、已知基波周期为T的周期信号x(t)，若其傅里叶级数系数a，则其实部 $a _ { k }$ $\\mathbb { R e } \\left\\{ x ( t ) \\right\\}$ 的傅里叶级数系数 $b _ { k } =$ ，偶分量 $E \\nu \\left\\{ x ( t ) \\right\\}$ 的傅里叶级数为 $c _ { k } = { } _ { \\mathrm { . } }$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "一-9",
+      "kind": "填空",
+      "line": 38,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "全通型有理函数的幅度谱",
+      "source": "../md/2020.md",
+      "source_excerpt": "9、 $X ( s ) = \\frac { s ^ { 2 } - 2 s + 4 } { s ^ { 2 } + 2 s + 4 }$ $\\mathsf { R e } \\{ s \\} > - 1$ ，求|x(jω)|=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "一-10",
+      "kind": "填空",
+      "line": 40,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "反对称双冲激的傅里叶变换",
+      "source": "../md/2020.md",
+      "source_excerpt": "10、已知信号 $x ( t ) = \\delta \\left( t + 2 \\right) - \\delta \\left( t - 2 \\right)$ ，求X(jω)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "一-11",
+      "kind": "填空",
+      "line": 42,
+      "primary": "E",
+      "tags": [
+        "E"
+      ],
+      "summary": "无失真传输的幅频、相频条件",
+      "source": "../md/2020.md",
+      "source_excerpt": "11、已知信号无失真传输时，幅频特性|H(jω)|= ,相频特性φ(ω)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "二-1",
+      "kind": "画图",
+      "line": 46,
+      "primary": "G",
+      "tags": [
+        "G",
+        "E"
+      ],
+      "summary": "从h(t)画零极点和幅频曲线",
+      "source": "../md/2020.md",
+      "source_excerpt": "1、已知 $h ( t ) = \\left( 2 e ^ { - t } - e ^ { - 2 t } \\right) u ( t )$ ，画出其零极点图以及H(jω)的幅频特性图。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "二-2",
+      "kind": "画图",
+      "line": 48,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "两sinc乘积的频谱卷积图",
+      "source": "../md/2020.md",
+      "source_excerpt": "2、已知 $x ( t ) = { \\frac { \\sin 2 t ^ { * } \\sin 4 t } { \\pi t ^ { 2 } } }$ ，画出其X(jω)的图。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "三",
+      "kind": "计算",
+      "line": 50,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D"
+      ],
+      "summary": "线性相位理想低通对正弦的响应",
+      "source": "../md/2020.md",
+      "source_excerpt": "三、已知一个系统的单位冲激响应 $h ( t ) = { \\frac { \\sin \\left[ 5 \\pi \\left( t - 2 \\right) \\right] } { \\pi ( t - 2 ) } }$ ，当一个信号 $x ( t ) = \\sin \\pi t$ 输入这个系统时，求输出y(t)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "四",
+      "kind": "计算",
+      "line": 52,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "利用H(s)正求输出和反求输入",
+      "source": "../md/2020.md",
+      "source_excerpt": "### 四、已知系统函数 $H ( s ) = \\frac { s - 2 } { s ^ { 2 } + 5 s + 6 }$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2020,
+      "question": "五",
+      "kind": "计算",
+      "line": 58,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "微分方程求H(s)，稳定条件下双边h(t)",
+      "source": "../md/2020.md",
+      "source_excerpt": "五、已知一个连续时间的 LTI系统方程为 $\\dot { y ^ { \\prime } } ( t ) - 2 \\dot { y ^ { \\prime } } ( t ) - 3 y ( t ) = x ( t )$ ，求系统函数H(s)以及稳定的单位冲激响应h(t) 制猬",
+      "score": null,
+      "note": "方程导数OCR不清"
+    },
+    {
+      "year": 2020,
+      "question": "六",
+      "kind": "计算",
+      "line": 60,
+      "primary": "G",
+      "tags": [
+        "G",
+        "E",
+        "B"
+      ],
+      "summary": "微分方程、ROC、零极点、因果性与指数特征响应",
+      "source": "../md/2020.md",
+      "source_excerpt": "### 六、微分方程为 $\\dot { y ^ { \\prime } } ( t ) + 7 \\dot { y ^ { \\prime } } ( t ) + 6 \\dot { y } ( t ) = \\dot { x ^ { \\prime } } ( t ) - 2 x ( t )$",
+      "score": null,
+      "note": "缺少因果/ROC约束时不能唯一指定ROC"
+    },
+    {
+      "year": 2021,
+      "question": "一-1",
+      "kind": "填空",
+      "line": 20,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "冲激抽样与变上限积分",
+      "source": "../md/2021.md",
+      "source_excerpt": "1、 $\\int _ { - \\infty } ^ { \\prime } e ^ { - 2 r } \\delta ( r ) d r =$",
+      "score": null,
+      "note": "积分上限OCR不清"
+    },
+    {
+      "year": 2021,
+      "question": "一-2",
+      "kind": "填空",
+      "line": 22,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "冲激卷积与时移",
+      "source": "../md/2021.md",
+      "source_excerpt": "2、x(t-3)\\*δ(t+2)=\\_",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "一-3",
+      "kind": "填空",
+      "line": 24,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "正弦系数乘输入的四性质",
+      "source": "../md/2021.md",
+      "source_excerpt": "3、y(t)=[sin(2t)]x(t)，是否线性？是否时变？是否因果？是否稳定？",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "一-4",
+      "kind": "填空",
+      "line": 26,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "图形卷积在单点的值",
+      "source": "../md/2021.md",
+      "source_excerpt": "4、",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2021,
+      "question": "一-5",
+      "kind": "填空",
+      "line": 34,
+      "primary": "B",
+      "tags": [
+        "B",
+        "C"
+      ],
+      "summary": "双边衰减指数h(t)的因果与稳定判断",
+      "source": "../md/2021.md",
+      "source_excerpt": "5、 $h ( t ) = e ^ { - 6 | t | }$ ，是否因果、稳定？",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "一-6",
+      "kind": "填空",
+      "line": 36,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "傅里叶尺度、频移、微分性质组合",
+      "source": "../md/2021.md",
+      "source_excerpt": "6、已知 $x ( t ) = t e ^ { - 2 t } u ( t )$ $x ( t )  X ( j \\omega )$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "一-7",
+      "kind": "填空",
+      "line": 42,
+      "primary": "G",
+      "tags": [
+        "G",
+        "A"
+      ],
+      "summary": "多项式拉普拉斯逆变换与冲激导数",
+      "source": "../md/2021.md",
+      "source_excerpt": "7、已知X(s)=1+s，问原函数x(t)=",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "二-1",
+      "kind": "画图",
+      "line": 46,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "冲激导数卷积、平移及波形求导",
+      "source": "../md/2021.md",
+      "source_excerpt": "1、画出y(t)，其中x(t)的图如下所示， $y ( t ) = x ( t ) * \\delta ^ { ' } ( 2 - t )$",
+      "score": null,
+      "note": "冲激导数记号的求导变量需核"
+    },
+    {
+      "year": 2021,
+      "question": "二-2",
+      "kind": "画图",
+      "line": 52,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "抽样后频谱周期复制",
+      "source": "../md/2021.md",
+      "source_excerpt": "2、对如图所示信号进行抽样，画出频谱",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2021,
+      "question": "三-1",
+      "kind": "计算",
+      "line": 60,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "sinc平方积分与能量关系",
+      "source": "../md/2021.md",
+      "source_excerpt": "1、求解 $\\int _ { - \\infty } ^ { \\infty } { \\frac { \\sin \\pi t } { \\pi t } } \\cdot { \\frac { \\sin \\pi t } { \\pi t } } d t$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "三-2",
+      "kind": "计算",
+      "line": 62,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "三角脉冲调制的傅里叶变换",
+      "source": "../md/2021.md",
+      "source_excerpt": "2、已知 $f ( t ) = \\cos ( \\omega _ { 0 } t ) \\cdot \\Lambda _ { \\tau }$ ，求解 f(t)的傅里叶变换F(jω)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2021,
+      "question": "三-3",
+      "kind": "计算",
+      "line": 64,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "零极点及初值确定h(t)",
+      "source": "../md/2021.md",
+      "source_excerpt": "3、已知h(t)的零极点图如图所示，h(0)=1，求h(t)的表达式",
+      "score": null,
+      "note": "依赖插图；初值条件需核"
+    },
+    {
+      "year": 2021,
+      "question": "三-4",
+      "kind": "计算",
+      "line": 68,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "框图运算后的频带与最大采样周期",
+      "source": "../md/2021.md",
+      "source_excerpt": "4、已知 $X _ { 1 } ( j \\omega )$ 和 $X _ { z } ( j \\omega )$ 的图像如图1所示，系统的框图如图2所示，请求解出最大周期T",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2021,
+      "question": "三-5",
+      "kind": "计算",
+      "line": 76,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "共轭极点、加权积分性、初值构造X(s)和ROC",
+      "source": "../md/2021.md",
+      "source_excerpt": "5、X(s)只有两个极点，一点为 $\\boldsymbol { s } = - 1 + \\boldsymbol { j }$ ，无零点， $e ^ { 2 t } u ( t )$ 不是绝对可积， $x ( 0 ) = 8$ 求 X(s)和收敛域。",
+      "score": null,
+      "note": "加权函数和初值OCR可疑"
+    },
+    {
+      "year": 2022,
+      "question": "1",
+      "kind": "混合简答/计算",
+      "line": 20,
+      "primary": "A",
+      "tags": [
+        "A",
+        "C"
+      ],
+      "summary": "冲激卷积、阶跃积分与冲激导数乘积",
+      "source": "../md/2022.md",
+      "source_excerpt": "1 计算下列值：1、 $f ( t ) \\ast \\delta ( t + 2 )$ 2、 $\\int _ { - \\infty } ^ { t } \\delta ( \\tau ) d \\tau$ 3、 $f ( t ) \\delta ^ { \\prime } ( t + 2 )$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "2",
+      "kind": "混合简答/计算",
+      "line": 22,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "余弦相乘和绝对值系统的性质",
+      "source": "../md/2022.md",
+      "source_excerpt": "2系统激励x(t)与响应y(t)满足下列关系，判断该系统是否为线性、时不变系统。1、 $y ( t ) = x ( t ) c o s t$ 2、 $y ( t ) = | x ( t ) |$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "3",
+      "kind": "混合简答/计算",
+      "line": 24,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "乘积带宽、尺度变化与采样周期",
+      "source": "../md/2022.md",
+      "source_excerpt": "3 已知基带信号 $x _ { 1 } ( t )$ 的带宽为 $\\omega _ { 1 }$ ，基带信号 $x _ { 2 } ( t )$ 的带宽为 $\\omega _ { 2 \\circ } \\ y ( t ) = x _ { 1 } ( t ) \\cdot x _ { 2 } ( t )$ ，对 $y \\left( { \\frac { t } { 4 } } \\right) , y ( 2 t )$ 进行采样，则要求不混叠最大周期分别是？",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "4",
+      "kind": "混合简答/计算",
+      "line": 26,
+      "primary": "J",
+      "tags": [
+        "J"
+      ],
+      "summary": "右边指数序列的DTFT",
+      "source": "../md/2022.md",
+      "source_excerpt": "4已知序列 $x ( n ) = 2 ^ { - n } u ( n )$ ，求x(n)的傅里叶变换。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "5",
+      "kind": "混合简答/计算",
+      "line": 28,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "由H(s)正求输出和反求输入",
+      "source": "../md/2022.md",
+      "source_excerpt": "5 已知一LTI系统的系统函数 $\\begin{array} { r } { H ( s ) = \\frac { s - 2 } { s ^ { 2 } + 5 s + 6 } } \\end{array}$ a. 当输入 $\\mathbf { \\boldsymbol { x } } ( t ) = e ^ { - t } \\mathbf { \\boldsymbol { u } } ( t )$ ，求输出y(t)b. 当输出 $y ( t ) = e ^ { - 3 t } u ( t )$ ，求输入x(t)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "6",
+      "kind": "混合简答/计算",
+      "line": 30,
+      "primary": "H",
+      "tags": [
+        "H",
+        "G",
+        "B"
+      ],
+      "summary": "微分方程求H(s)、h(t)、零输入、全响应及稳定性",
+      "source": "../md/2022.md",
+      "source_excerpt": "6已知某一因果连续时间系统的微分方程 $y ^ { \" } ( t ) +$ $5 y ^ { \\prime } ( t ) + 6 y ( t ) = x ^ { \\prime } ( t ) - 2 x ( t )$ ，求解：",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "7",
+      "kind": "混合简答/计算",
+      "line": 42,
+      "primary": "K",
+      "tags": [
+        "K",
+        "J"
+      ],
+      "summary": "H(z)、差分方程、频响和阶跃响应",
+      "source": "../md/2022.md",
+      "source_excerpt": "7 已知系统函数 $\\begin{array} { r } { H ( z ) = \\frac { 1 - { \\tt z } ^ { - 1 } } { 1 - 5 { \\tt z } ^ { - 1 } + 6 z ^ { - 2 } } } \\end{array}$",
+      "score": null,
+      "note": "缺ROC；解析补稳定条件，不能视为原题已给"
+    },
+    {
+      "year": 2022,
+      "question": "8",
+      "kind": "混合简答/计算",
+      "line": 50,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "最小相位、全通与无失真的区分",
+      "source": "../md/2022.md",
+      "source_excerpt": "8判断系统H(s)是否为最小相移系统、全通系统、无失真系统？并说明理由。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "9",
+      "kind": "混合简答/计算",
+      "line": 56,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "符号函数傅里叶正、逆变换",
+      "source": "../md/2022.md",
+      "source_excerpt": "9傅里叶变换计算题：",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2022,
+      "question": "10",
+      "kind": "混合简答/计算",
+      "line": 62,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "两个有限冲激序列与阶跃序列的卷积",
+      "source": "../md/2022.md",
+      "source_excerpt": "$$",
+      "score": null,
+      "note": "题号10被OCR打散"
+    },
+    {
+      "year": 2022,
+      "question": "11",
+      "kind": "混合简答/计算",
+      "line": 72,
+      "primary": "I",
+      "tags": [
+        "I",
+        "H"
+      ],
+      "summary": "初态不变时由两组全响应推出新全响应",
+      "source": "../md/2022.md",
+      "source_excerpt": "11 已知有LTI 系统，当输入为 $x _ { 1 } ( n ) = x ( n )$ ，输出为$y _ { 1 } ( t ) = 3 ^ { n } u ( n ) + 2 ^ { n } u ( n )$ ；假设初始状态不变，当输入为 $x _ { 2 } ( n ) = 2 x ( n )$ 时，输出为 $y _ { 2 } ( n ) = 2 \\cdot 3 ^ { n } u ( n ) +$ $3 \\cdot 2 ^ { n } u ( n )$ 。求当输 $\\land x _ { 3 } ( n ) = 3 x ( n )$ 的输出 $y _ { 3 } ( n )$ 0",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-1",
+      "kind": "选择",
+      "line": 20,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "x(4t)系统线性、时变和因果判断",
+      "source": "../md/2023.md",
+      "source_excerpt": "1、若输入为x(t)时系统的零状态响应为 $y ( t ) = x ( 4 t )$ ,则该系统是（）。A.因果、时变、线性系统 B.因果、时不变、非线性系统C.非因果、时变、线性系统 D.非因果、时不变、线性系统",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-2",
+      "kind": "选择",
+      "line": 22,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "积分器的冲激响应",
+      "source": "../md/2023.md",
+      "source_excerpt": "2、某LTI系统当输入为x(t)的零状态响应为 $\\begin{array} { r } { y ( t ) = \\int _ { - \\infty } ^ { t } x ( \\tau ) d \\tau , } \\end{array}$ 则该系统h(t) =( )。 A.u(t) B.δ(t) C.δ (t) D.tu(t)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-3",
+      "kind": "选择",
+      "line": 24,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "三角函数与冲激相乘",
+      "source": "../md/2023.md",
+      "source_excerpt": "3、已 $\\begin{array} { r }  \\rlap / { \\# } x ( t ) = 2 c o s [ \\frac { \\pi } { 6 } ( t - 3 ) ] + 3 s i n [ \\frac { \\pi } { 6 } ( t + 3 ) ] , \\Re \\| x ( t ) \\delta ( t - 3 ) = ( \\begin{array} { r l } & { { } ) } \\end{array} \\end{array}$ A.0 B.2δ(t − 3) C.2 D.3δ(t − 3)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-4",
+      "kind": "选择",
+      "line": 26,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "卷积的时移相加规律",
+      "source": "../md/2023.md",
+      "source_excerpt": "4、 $x _ { 1 } ( t + 3 ) * x _ { 2 } ( t - 1 ) = \\left( \\begin{array} { l l } { \\begin{array} { r l } \\end{array} } & { \\begin{array} { r l } \\end{array} } \\end{array} \\right)$ o A $x _ { 1 } ( t ) * x _ { 2 } ( t + 3 )$ B ${ \\boldsymbol { x } } _ { 1 } ( t ) * { \\boldsymbol { x } } _ { 2 } ( t )$ C $x _ { 1 } ( t + 2 ) * x _ { 2 } ( t + 2 )$ D ${ } . x _ { 1 } ( t ) * x _ { 2 } ( t + 2 )$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-5",
+      "kind": "选择",
+      "line": 28,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "傅里叶反转和时移的组合",
+      "source": "../md/2023.md",
+      "source_excerpt": "5、已知连续信号 $x _ { 1 } ( t )$ 傅里叶变换为 $X _ { 1 } ( j \\omega )$ ,且 $x _ { 2 } ( t ) = x _ { 1 } ( - t + t _ { 0 } )$ ,则 $x _ { 2 } ( t )$ 的傅里叶变换为（)。 A $X _ { 1 } ( j \\omega ) e ^ { j \\omega t _ { 0 } }$ B $X _ { 1 } ( j \\omega ) e ^ { - j \\omega t _ { 0 } }$ $\\therefore X _ { 1 } ( - j \\omega ) e ^ { j \\omega t _ { 0 } }$ D $X _ { 1 } ( - j \\omega ) e ^ { - j \\omega t _ { 0 } }$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-6",
+      "kind": "选择",
+      "line": 30,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "连续非周期信号的频谱形态",
+      "source": "../md/2023.md",
+      "source_excerpt": "6、连续非周期信号的频谱是（）。A.连续非周期 B.离散周期 C.连续周期 D.离散非周期",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-7",
+      "kind": "选择",
+      "line": 32,
+      "primary": "H",
+      "tags": [
+        "H"
+      ],
+      "summary": "由零状态波形区分激励类型",
+      "source": "../md/2023.md",
+      "source_excerpt": "7、某LTI系统的零状态响应 $y _ { z s } ( t )$ 如图所示，该系统输入为（）。",
+      "score": null,
+      "note": "缺必要系统描述的可能性；依赖插图"
+    },
+    {
+      "year": 2023,
+      "question": "一-8",
+      "kind": "选择",
+      "line": 38,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "实奇信号的频谱对称性",
+      "source": "../md/2023.md",
+      "source_excerpt": "8、某连续时间信号是实函数且是奇函数，则其傅里叶变换是（）。A.实函数且是奇函数 B.实函数且是偶函数C.虚函数且是奇函数 D、虚函数且是偶函数",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-9",
+      "kind": "选择",
+      "line": 40,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "抽取和插零后的序列周期性",
+      "source": "../md/2023.md",
+      "source_excerpt": "$\\cdot y _ { 1 } [ n ] = x [ 2 n ] , y _ { 2 } [ n ] = { \\left\\{ \\begin{array} { l l } { x \\left[ { \\frac { n } { 2 } } \\right] , } \\\\ { 0 , n } \\end{array} \\right. }$ n为偶数9、已知离散信号x[n],现令 以下说法中正确的是()。为奇数A.若x[n]是周期的，则 $y _ { 1 }$ [n]不是周期的B.若 $y _ { 1 } [ n ]$ 是周期的，则 $x [ n ]$ 不是周期的C.若x(n)是周期的，则 $y _ { 2 } [ n ]$ 不是周期的D.若 $y _ { 2 } ( n )$ 是周期的，则x[n]是周期的",
+      "score": null,
+      "note": "题号9混在公式行中"
+    },
+    {
+      "year": 2023,
+      "question": "一-10",
+      "kind": "选择",
+      "line": 42,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "频响存在、ROC与稳定关系",
+      "source": "../md/2023.md",
+      "source_excerpt": "10、某系统的系统函数为H(s),其频响函数H(jω)存在，则该系统是()。A.因果稳定系统 B.非因果不稳定系统 C.因果系统 D.稳定系统",
+      "score": null,
+      "note": "题目说法需限定普通/广义变换及系统类别"
+    },
+    {
+      "year": 2023,
+      "question": "一-11",
+      "kind": "选择",
+      "line": 44,
+      "primary": "G",
+      "tags": [
+        "G",
+        "A"
+      ],
+      "summary": "微分与延时系统的H(s)",
+      "source": "../md/2023.md",
+      "source_excerpt": "11、已知某LTI系统对信号x(t)的零状态响应为 $\\begin{array} { r } { y _ { z s } ( t ) = 4 \\frac { d x ( t - 2 ) } { d t } . } \\end{array}$ 则该系统函数为（）。",
+      "score": null,
+      "note": "题干含延时而选项疑似均缺延时因子"
+    },
+    {
+      "year": 2023,
+      "question": "一-12",
+      "kind": "选择",
+      "line": 47,
+      "primary": "B",
+      "tags": [
+        "B",
+        "I"
+      ],
+      "summary": "自变量取绝对值的离散系统性质",
+      "source": "../md/2023.md",
+      "source_excerpt": "12、考虑离散时间系统 $y ( n ) = x ( \\lvert n \\rvert ) , x ( n ) \\not \\in y ( n )$ 分别是系统输入和输出，则系统是（）。A.线性时变系统 B.线性时不变系统C.非线性时变系统D.非线性时不变系统",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-13",
+      "kind": "选择",
+      "line": 49,
+      "primary": "J",
+      "tags": [
+        "J"
+      ],
+      "summary": "DTFT的2π周期性",
+      "source": "../md/2023.md",
+      "source_excerpt": "13.序列x(n)的傅里叶变换X $( e ^ { j \\omega } )$ 是频率ω的周期函数，周期为（）。A.π B $\\cdot { \\frac { \\pi } { 2 } }$ C.2π D $\\cdot \\frac { 2 \\pi } { \\omega }$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-14",
+      "kind": "选择",
+      "line": 51,
+      "primary": "J",
+      "tags": [
+        "J"
+      ],
+      "summary": "实偶序列的频谱对称性",
+      "source": "../md/2023.md",
+      "source_excerpt": "14、实序列满足 $x ( n ) = x ( - n )$ ,其傅里叶变换为（）。A.实偶函数 B.实虚函数 C.虚偶函数 D.虚实函数",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "一-15",
+      "kind": "选择",
+      "line": 53,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "Z变换ROC与左边序列",
+      "source": "../md/2023.md",
+      "source_excerpt": "15、已知序列的Z变换的收敛域为 $| z | < 1$ ,则序列为（）。A.无限长左边序列 B.无限长双边序列 C.无限长序列 D.无限长右边序列",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-1",
+      "kind": "填空",
+      "line": 57,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "冲激及冲激导数的筛选积分",
+      "source": "../md/2023.md",
+      "source_excerpt": "1、 $\\textstyle \\int _ { - \\infty } ^ { + \\infty } e ^ { - 2 t } [ \\delta ^ { ' } ( t ) + \\delta ( t ) ] d t = \\textstyle \\qquad \\longrightarrow$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-2",
+      "kind": "填空",
+      "line": 59,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "复指数的傅里叶变换",
+      "source": "../md/2023.md",
+      "source_excerpt": "2、信号 $x ( t ) = e ^ { j 2 t }$ 的傅里叶变换X(jω)=。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-3",
+      "kind": "填空",
+      "line": 61,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "余弦调制后的奈奎斯特采样率",
+      "source": "../md/2023.md",
+      "source_excerpt": "3、设x(t)是一个奈奎斯特采样频率为 $\\omega _ { 0 }$ 的信号，则信号 $x ( t ) c o s ( \\omega _ { 0 } t )$ 的奈奎斯特采样频率为。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-4",
+      "kind": "填空",
+      "line": 63,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D"
+      ],
+      "summary": "理想高通频响反变换求h(t)",
+      "source": "../md/2023.md",
+      "source_excerpt": "4、某理想高通系统的频率响应为 $H ( j \\omega ) = \\{ { 1 , \\atop 0 , e l s e } { 2 \\atop 0 , e l s e } { }$ 该滤波器的冲激响应h(t)为。",
+      "score": null,
+      "note": "分段条件OCR损坏"
+    },
+    {
+      "year": 2023,
+      "question": "二-5",
+      "kind": "填空",
+      "line": 65,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "频域冲激的傅里叶逆变换",
+      "source": "../md/2023.md",
+      "source_excerpt": "5.δ(ω)的傅里叶反变换为。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-6",
+      "kind": "填空",
+      "line": 67,
+      "primary": "C",
+      "tags": [
+        "C",
+        "G"
+      ],
+      "summary": "由阶跃响应反求系统再求新输入响应",
+      "source": "../md/2023.md",
+      "source_excerpt": "6、已知某LFI系统没有初始储能，当输入为 $x ( t ) = u ( t )$ 时系统的零状态响应为 $y ( t ) = 2 e ^ { - 2 t } u ( t ) + \\delta ( t )$ 当输入为 $x _ { 1 } ( t ) = 3 e ^ { - t } u ( t )$ 时系统的零状态响应为。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-7",
+      "kind": "填空",
+      "line": 69,
+      "primary": "E",
+      "tags": [
+        "E"
+      ],
+      "summary": "有限谐波输入的特征函数响应",
+      "source": "../md/2023.md",
+      "source_excerpt": "7、已知某因果连续LTI系统的频响函数为H(jω),当输入信号为 $x ( t ) = a _ { 0 } + a _ { 1 } e ^ { j \\omega _ { 0 } t } + a _ { - 1 } e ^ { - j \\omega _ { 0 } t }$ 时系统的零状态响应为\\_\\_。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-8",
+      "kind": "填空",
+      "line": 71,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "t乘指数的拉普拉斯变换",
+      "source": "../md/2023.md",
+      "source_excerpt": "8、信号 $\\mathbf { \\nabla } \\cdot \\mathbf { \\boldsymbol { x } } ( t ) = 2 t e ^ { - 4 t } \\mathbf { \\nabla } \\mathsf { u } ( t )$ 的拉普拉斯变换X(s)=。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-9",
+      "kind": "填空",
+      "line": 73,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "单边拉普拉斯逆变换与时移",
+      "source": "../md/2023.md",
+      "source_excerpt": "9、 $\\begin{array} { r } { X ( s ) = \\frac { 2 + e ^ { - ( s - 1 ) } } { ( s - 1 ) ^ { 2 } + 4 } } \\end{array}$ 的单边拉普拉斯逆变换为。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-10",
+      "kind": "填空",
+      "line": 75,
+      "primary": "G",
+      "tags": [
+        "G",
+        "H"
+      ],
+      "summary": "阶跃响应终值和终值定理",
+      "source": "../md/2023.md",
+      "source_excerpt": "10、某连续时间因果稳定的LTI系统，其输入输出关系为 $y ^ { ' } ( t ) + 6 y ( t ) = 3 x ^ { ' } ( t ) + x ( t )$ 该系统的单位阶跃响应的g(t)的终值g(∞)=。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-11",
+      "kind": "填空",
+      "line": 77,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "全通型函数的幅度谱",
+      "source": "../md/2023.md",
+      "source_excerpt": "11、系统的x(t)的拉普拉斯变换 $\\begin{array} { r } { X ( s ) = \\frac { s ^ { 2 } - s + 1 } { s ^ { 2 } + s + 1 } , R e [ s ] > - \\frac { 1 } { 2 } , } \\end{array}$ 则信号x(t)的傅里叶变换的模|X(jω)|。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-12",
+      "kind": "填空",
+      "line": 79,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "有限长离散线性卷积",
+      "source": "../md/2023.md",
+      "source_excerpt": "12、设序列 $x ( n ) = \\{ _ { \\uparrow } ^ { 2 , 4 , 3 , 5 } \\} , h ( n ) = \\{ _ { \\uparrow } ^ { 1 , - 1 } \\}$ ,则他们的线性卷积 $y ( n ) = x ( n ) * h ( n ) = \\_$ 0",
+      "score": null,
+      "note": "原点箭头需看图"
+    },
+    {
+      "year": 2023,
+      "question": "二-13",
+      "kind": "填空",
+      "line": 81,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "离散余弦序列周期",
+      "source": "../md/2023.md",
+      "source_excerpt": "13、序列 $\\begin{array} { r } { \\mathbb { I } x ( n ) = A c o s \\left( \\frac { \\pi } { 2 } n \\right) } \\end{array}$ 的周期为。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-14",
+      "kind": "填空",
+      "line": 83,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "因果系统的Z逆变换求h(n)",
+      "source": "../md/2023.md",
+      "source_excerpt": "14、已知因果系统 $\\begin{array} { r } { H ( z ) = \\frac { 2 } { 1 + 0 . 8 z ^ { - 1 } } - \\frac { 1 } { 1 - 1 . 5 z ^ { - 1 } } , } \\end{array}$ 则其单位样值响应h(n) =\\_。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "二-15",
+      "kind": "填空",
+      "line": 85,
+      "primary": "K",
+      "tags": [
+        "K",
+        "B"
+      ],
+      "summary": "因果稳定离散系统的极点条件",
+      "source": "../md/2023.md",
+      "source_excerpt": "15、若线性时不变离散系统是因果稳定的，则该系统函数H(z)的极点应满足。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "三-1",
+      "kind": "计算",
+      "line": 89,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "串并联系统总冲激响应",
+      "source": "../md/2023.md",
+      "source_excerpt": "1、如下图所示的组合系统，各子系统的单位冲激响应分别为 $h _ { 1 } ( t ) = \\delta ( t - 1 ) , h _ { 2 } ( t ) = u ( t ) - u ( t - 3 )$ 求组合系统单位冲激响应。",
+      "score": null,
+      "note": "题干框图在OCR中缺图，解析中有图"
+    },
+    {
+      "year": 2023,
+      "question": "三-2",
+      "kind": "计算",
+      "line": 91,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D",
+        "E"
+      ],
+      "summary": "调制后经过带通滤波求输出",
+      "source": "../md/2023.md",
+      "source_excerpt": "2、下图所示的系统中 $\\begin{array} { r } { f ( t ) = \\frac { s i n ( 2 t ) } { 2 \\pi t } . } \\end{array}$ 求输出信号。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2023,
+      "question": "三-3",
+      "kind": "计算",
+      "line": 95,
+      "primary": "H",
+      "tags": [
+        "H",
+        "G"
+      ],
+      "summary": "二阶系统零输入、零状态和全响应",
+      "source": "../md/2023.md",
+      "source_excerpt": "3、某LTI系统的微分方程为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "三-4",
+      "kind": "计算",
+      "line": 103,
+      "primary": "E",
+      "tags": [
+        "E"
+      ],
+      "summary": "由幅相频响求直流加余弦的输出",
+      "source": "../md/2023.md",
+      "source_excerpt": "4.已知某连续LTI系统的频响函数H(jω)如图所示，若输入为 $x ( t ) = 1 + \\cos ( t )$ 求该系统的零状态响应 $y _ { z s } ( t )$ 。",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2023,
+      "question": "三-5",
+      "kind": "计算",
+      "line": 107,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "零极点和高频增益构造H(s)，枚举ROC",
+      "source": "../md/2023.md",
+      "source_excerpt": "5、已知系统函数H(s)有3个零点,3个极点,零点为 $z _ { 1 } = 0 , z _ { 2 , 3 } = - 2 \\pm j ,$ 极点为 $p _ { 1 } = - 3 , p _ { 2 , 3 } = - 1 \\pm$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "三-6",
+      "kind": "计算",
+      "line": 114,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "由输入输出与框图反求系统函数和ROC",
+      "source": "../md/2023.md",
+      "source_excerpt": "6.对于下图所示的 LTI系统，已知 $\\begin{array} { r } { X ( s ) = \\frac { s + 2 } { s - 2 } , } \\end{array}$ 当 $t > 0$ 时 $, x ( t ) = 0$ 且 $\\begin{array} { r } { y ( t ) = - \\frac { 2 } { 3 } e ^ { 2 t } u ( - t ) + \\frac { 1 } { 3 } e ^ { - t } u ( t ) } \\end{array}$",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2023,
+      "question": "三-7",
+      "kind": "计算",
+      "line": 122,
+      "primary": "J",
+      "tags": [
+        "J"
+      ],
+      "summary": "含负序号起点的na^n序列DTFT",
+      "source": "../md/2023.md",
+      "source_excerpt": "7、已知序列 $x ( n ) = n a ^ { n } u ( n + 2 ) , 0 < a < 1$ ,求x(n)的傅里叶变换。",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "三-8",
+      "kind": "计算",
+      "line": 124,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "稳定差分系统的零极点",
+      "source": "../md/2023.md",
+      "source_excerpt": "8.已知一稳定系统的差分方程为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2023,
+      "question": "三-9",
+      "kind": "计算",
+      "line": 132,
+      "primary": "K",
+      "tags": [
+        "K",
+        "I",
+        "B"
+      ],
+      "summary": "H(z)转差分方程；稳定与因果两情形求输出",
+      "source": "../md/2023.md",
+      "source_excerpt": "9.考虑一个LTI离散系统,其系统函数为 $\\begin{array} { r } { H ( z ) = \\frac { z ^ { 2 } - z } { z ^ { 2 } - 1 . 5 z - 1 } } \\end{array}$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-1",
+      "kind": "选择",
+      "line": 22,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "含反转输入的线性和时不变性",
+      "source": "../md/2024.md",
+      "source_excerpt": "1、某连续系统的输入x(t)与输出y(t)的关系为 $y ( t ) = x ( t - 1 ) + x ( 1 - t )$ ，则该系统是A. 线性时不变系统B. 线性时变系统C. 非线性时不变系统D. 非线性时变系统",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-2",
+      "kind": "选择",
+      "line": 24,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "冲激缩放、筛选、积分和偶性",
+      "source": "../md/2024.md",
+      "source_excerpt": "2、下列关于冲激函数表达式不正确的是（）A. $\\begin{array} { r } { \\delta ( { a } t ) = \\frac { 1 } { a } \\delta ( t ) } \\end{array}$ B. $x ( t ) \\delta ( t ) = x ( 0 ) \\delta ( t )$ C. $\\begin{array} { r } { \\int _ { - \\infty } ^ { 1 } \\delta ( \\tau ) d \\tau = u ( t ) } \\end{array}$ D. $\\delta ( - t ) = \\delta ( t )$",
+      "score": null,
+      "note": "OCR积分上限错误"
+    },
+    {
+      "year": 2024,
+      "question": "一-3",
+      "kind": "选择",
+      "line": 26,
+      "primary": "H",
+      "tags": [
+        "H"
+      ],
+      "summary": "零输入响应与自由响应的关系",
+      "source": "../md/2024.md",
+      "source_excerpt": "3、零输入响应是()A. 全部自由响应B. 部分自由响应C. 部分零状态响应 D. 全响应与强迫响应之差",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-4",
+      "kind": "选择",
+      "line": 28,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "周期矩形脉冲的谱线间隔",
+      "source": "../md/2024.md",
+      "source_excerpt": "4、周期矩形脉冲信号的谱线间隔与() A. 脉冲幅度有关 B. 脉冲宽度有关 C. 脉冲周期有关 D. 脉冲周期和脉冲宽度有关",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-5",
+      "kind": "选择",
+      "line": 30,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "实偶信号与频谱的对称性",
+      "source": "../md/2024.md",
+      "source_excerpt": "5、矩形信号 $x ( t ) = E e ^ { - ( \\frac { t } { 2 } ) ^ { 2 } } , ( - \\infty < t < + \\infty )$ 的频谱是( )频谱 1 A. 虚奇 B. 实偶 C. 虚偶 D. 实奇",
+      "score": null,
+      "note": "高斯信号被称作矩形，原资料也有题面问题"
+    },
+    {
+      "year": 2024,
+      "question": "一-6",
+      "kind": "选择",
+      "line": 32,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "sinc调制后的频带宽度",
+      "source": "../md/2024.md",
+      "source_excerpt": "6、已知 $\\begin{array} { r } { x ( t ) = \\frac { s i n 5 0 ( t - 2 ) } { 1 0 0 ( t - 2 ) } } \\end{array}$ ，则信号 $x ( t ) c o s ( 1 0 ^ { 3 } t )$ 的频率宽度为（ ) A. $4 0 0 r a d / s$ B. 200rad/s C.100rad/s D.50rad/s",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-7",
+      "kind": "选择",
+      "line": 34,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "频响因子分解和系统级联",
+      "source": "../md/2024.md",
+      "source_excerpt": "7、某LTI系统的频率响应为 $\\begin{array} { r } { H ( j \\omega ) = \\frac { 1 } { ( j \\omega + 3 ) ^ { 2 } } } \\end{array}$ ，该系统列由( )A. 一个三阶系统 B. 三个一阶系统级联C.一个二阶和一个一阶系统级联 D以上都不对",
+      "score": null,
+      "note": "阶次/选项OCR需核"
+    },
+    {
+      "year": 2024,
+      "question": "一-8",
+      "kind": "选择",
+      "line": 36,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "根据Y/H反求输入",
+      "source": "../md/2024.md",
+      "source_excerpt": "8、已知某因果LTI系统的频率响应为 $\\begin{array} { r } { H ( j \\omega ) = \\frac { 1 } { j \\omega + 2 } } \\end{array}$ ，输入x(t)时输出信号的傅里叶变换为 $\\begin{array} { r } { Y ( j \\omega ) = \\frac { 1 } { ( j \\omega + 2 ) ( j \\omega + 3 ) } } \\end{array}$ ，则该输入x(t)为（）",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-9",
+      "kind": "选择",
+      "line": 39,
+      "primary": "E",
+      "tags": [
+        "E"
+      ],
+      "summary": "幅频、相频条件与无失真输入选择",
+      "source": "../md/2024.md",
+      "source_excerpt": "9、某LTI系统的幅频特性|H(ω)|和相频率特性φ(jω)如图所示，下列信号通过该系统时不产生失真的是()",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2024,
+      "question": "一-10",
+      "kind": "选择",
+      "line": 49,
+      "primary": "E",
+      "tags": [
+        "E",
+        "B"
+      ],
+      "summary": "理想滤波器的因果性与可实现性",
+      "source": "../md/2024.md",
+      "source_excerpt": "10、理想系统滤波器是()A. 因果系统 B. 物理到实现的系统C. 非因界系统 D. 响应不起前于激励发生的系统",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-11",
+      "kind": "选择",
+      "line": 51,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "积分、指数加权后变换的零极点",
+      "source": "../md/2024.md",
+      "source_excerpt": "11、有一单位激励响应为h(t)的因果LTI系统，其输入x(t)与输出之间的微分方程为：",
+      "score": null,
+      "note": "微分阶次OCR可疑"
+    },
+    {
+      "year": 2024,
+      "question": "一-12",
+      "kind": "选择",
+      "line": 57,
+      "primary": "B",
+      "tags": [
+        "B",
+        "I"
+      ],
+      "summary": "x(n²)的系统性质",
+      "source": "../md/2024.md",
+      "source_excerpt": "12、系统 $y ( n ) = x ( n ^ { 2 } )$ 是( )系统A. 线性时不变B. 非线性时不变C. 线性时变D. 非线性时变",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-13",
+      "kind": "选择",
+      "line": 59,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "Z变换时移性质",
+      "source": "../md/2024.md",
+      "source_excerpt": "13、 $X ( z ) = 2 T [ x ( n ) ]$ ，则 $x ( z ) = Z T [ x ( n - 2 ) ] = { \\begin{array} { l l l l l l } \\end{array} } ( \\quad  &  )$ A. $z ^ { - 1 } X ( z )$ B. $z ^ { - 2 } X ( z )$ C. zX(z) D. $z ^ { 2 } X ( z )$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-14",
+      "kind": "选择",
+      "line": 61,
+      "primary": "K",
+      "tags": [
+        "K",
+        "B"
+      ],
+      "summary": "因果稳定H(z)的极点位置",
+      "source": "../md/2024.md",
+      "source_excerpt": "14、关于因果稳定系统H(z)，下列描述正确的是()A. H(z)的全部极点均位于单位圆的内部 B.H(z)的全部极点均位于单位圆的外部C. H(z)的全部零点均位于单位圆的内部D. H(z)的全部零点均位于单位圆的外部",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "一-15",
+      "kind": "选择",
+      "line": 63,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "有限左边序列的Z变换ROC端点",
+      "source": "../md/2024.md",
+      "source_excerpt": "15、设有限最序列为x(n)， $n _ { 1 } \\leq n \\leq n _ { 2 }$ ，当 $n _ { 1 } < 0 , n _ { 2 } \\leq 0$ 时，其z变换的收敛域为（）A. $0 < | z | < \\infty$ B. $0 \\leq | z | < \\infty$ C. $0 < | z | \\leq \\infty$ D. $0 \\leq | z | \\leq \\infty$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "二-1",
+      "kind": "填空",
+      "line": 67,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "指数与冲激相乘后求导",
+      "source": "../md/2024.md",
+      "source_excerpt": "1、 $\\begin{array} { r } { \\frac { d } { d t } [ e ^ { - 2 t } \\delta ( t ) ] } \\end{array}$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "二-2",
+      "kind": "填空",
+      "line": 69,
+      "primary": "H",
+      "tags": [
+        "H"
+      ],
+      "summary": "给全响应反求起始状态与常系数",
+      "source": "../md/2024.md",
+      "source_excerpt": "2、某LTI系统的微分方程为 $\\begin{array} { r } { \\frac { d ^ { 2 } y ( t ) } { d t ^ { 2 } } + 5 \\frac { d y ( t ) } { d t } + 6 y ( t ) = x ( t ) } \\end{array}$ 当输入 ${ \\boldsymbol { x } } ( t ) = e ^ { - t } { \\boldsymbol { u } } ( t )$ 时系统的全响应为 $y ( t ) = C e ^ { - t } u ( t )$ ，则系统起始状态y(0\\_)=\\_，y'(0\\_)=，常数C =",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "二-3",
+      "kind": "填空",
+      "line": 71,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "含反转平移的图形卷积单点值",
+      "source": "../md/2024.md",
+      "source_excerpt": "3、信号 $x _ { 1 } ( t )$ 和为 $x _ { 2 } ( t )$ 的波形如图所示，若 $\\boldsymbol { y } ( t ) = x _ { 1 } ( 1 - t ) * x _ { 2 } ( t )$ ，则y(1)=",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2024,
+      "question": "二-4",
+      "kind": "填空",
+      "line": 77,
+      "primary": "C",
+      "tags": [
+        "C",
+        "A"
+      ],
+      "summary": "延时器、积分器和微分器的h(t)",
+      "source": "../md/2024.md",
+      "source_excerpt": "4、将连候时间信号延时 $t _ { 0 }$ 的延时器的单位冲激响应为，积分器的单位冲激响应为，微分器单位冲激响应为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "二-5",
+      "kind": "填空",
+      "line": 79,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "sinc平方的采样间隔",
+      "source": "../md/2024.md",
+      "source_excerpt": "5、信号 $\\begin{array} { r } { x ( t ) = ( \\frac { s i n ( \\pi t ) } { \\pi t } ) ^ { 2 } } \\end{array}$ 的奈奎斯特采样间隔 $T _ { s }$ =\\_秒",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "二-6",
+      "kind": "填空",
+      "line": 81,
+      "primary": "E",
+      "tags": [
+        "E",
+        "G"
+      ],
+      "summary": "由微分方程判断低通特性",
+      "source": "../md/2024.md",
+      "source_excerpt": "6、某因果LTI系统输入为x(t)与输出y(t)关系式为 $y \" ( t ) + 3 y \" ( t ) + 2 y ( t ) = x ( t )$ ，则该系统是 滤波器(填“低通”、“高通”或“带阻”)",
+      "score": null,
+      "note": "方程导数OCR错误"
+    },
+    {
+      "year": 2024,
+      "question": "二-7",
+      "kind": "填空",
+      "line": 83,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "共轭极点的因果系统稳定性",
+      "source": "../md/2024.md",
+      "source_excerpt": "7、某因果LTI系统的系统函数为 $\\begin{array} { r } { H ( s ) = \\frac { 5 s - 4 } { ( s + 3 ) ( s + 2 + j ) ( s + 2 - j ) } . } \\end{array}$ 判断系统是否稳定\\_(填“是”或“否”",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "二-8",
+      "kind": "填空",
+      "line": 85,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "离散正弦序列基本周期",
+      "source": "../md/2024.md",
+      "source_excerpt": "8、序列 $\\begin{array} { r } { x ( n ) = s i n ( \\frac { 6 \\pi } { T } n + 1 ) } \\end{array}$ 的周期为",
+      "score": null,
+      "note": "分母OCR为T，需核原式"
+    },
+    {
+      "year": 2024,
+      "question": "二-9",
+      "kind": "填空",
+      "line": 87,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "有限序列线性卷积",
+      "source": "../md/2024.md",
+      "source_excerpt": "9、已知序列 $x ( n ) = \\{ 3 , \\ 2 , \\ 1 \\}$ $h ( n ) = \\{ 1 , \\ 0 , \\ 5 \\}$ ，则卷积 $x ( n ) * h ( n ) =$",
+      "score": null,
+      "note": "序列原点需核"
+    },
+    {
+      "year": 2024,
+      "question": "二-10",
+      "kind": "填空",
+      "line": 89,
+      "primary": "I",
+      "tags": [
+        "I",
+        "B"
+      ],
+      "summary": "离散LTI因果性的h(n)条件",
+      "source": "../md/2024.md",
+      "source_excerpt": "10. 线性时不变时域离散系统具有因果性的充分必要条件是",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "三-1",
+      "kind": "计算",
+      "line": 93,
+      "primary": "H",
+      "tags": [
+        "H",
+        "C",
+        "G"
+      ],
+      "summary": "两组全响应求零输入及新输入全响应",
+      "source": "../md/2024.md",
+      "source_excerpt": "1、某线性系统，当激励为 $x _ { 1 } ( t ) = u ( t )$ 时全响应为 $y _ { 1 } ( t ) = 2 e ^ { - 1 } u ( t )$ ，当激励为 $x _ { 2 } ( t ) =$ δ(t)时的全响应为 $y _ { 2 } ( t ) = \\delta ( t )$",
+      "score": null,
+      "note": "需初始状态一致；指数OCR错误"
+    },
+    {
+      "year": 2024,
+      "question": "三-2",
+      "kind": "计算",
+      "line": 99,
+      "primary": "E",
+      "tags": [
+        "E",
+        "C",
+        "G"
+      ],
+      "summary": "有限长指数冲激响应的阶跃响应",
+      "source": "../md/2024.md",
+      "source_excerpt": "2、某稳定的连续时间LTI系统的频率响应为 $\\begin{array} { r } { ~ H ( j \\omega ) = \\frac { 1 - e ^ { - ( j \\omega + 1 ) } } { j \\omega + 1 } } \\end{array}$ ，求该系统的单位阶跃响应s(t)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "三-3",
+      "kind": "计算",
+      "line": 101,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D",
+        "E"
+      ],
+      "summary": "滤波、余弦调制、再滤波的输出",
+      "source": "../md/2024.md",
+      "source_excerpt": "3、如图所示的系统，已知：",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2024,
+      "question": "三-4",
+      "kind": "计算",
+      "line": 113,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D",
+        "E"
+      ],
+      "summary": "延时低通h(t)与调制解调输出",
+      "source": "../md/2024.md",
+      "source_excerpt": "4、如图所示的系统，其中",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2024,
+      "question": "三-5",
+      "kind": "计算",
+      "line": 125,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "零极点、积分确定增益，求h(t)与微分方程",
+      "source": "../md/2024.md",
+      "source_excerpt": "5、某连续时间因果LTI系统的零、极点如图所示，求该系统的单位冲激响应为h(t)，且$\\textstyle \\int _ { - \\infty } ^ { \\infty } h ( t ) d t = 1 . 5$",
+      "score": null,
+      "note": "依赖插图"
+    },
+    {
+      "year": 2024,
+      "question": "三-6",
+      "kind": "计算",
+      "line": 133,
+      "primary": "I",
+      "tags": [
+        "I"
+      ],
+      "summary": "有限指数序列与双冲激卷积",
+      "source": "../md/2024.md",
+      "source_excerpt": "6、已知离散LTI系统的单位脉冲响应为 $h ( n ) = 2 ^ { n } [ u ( n ) - u ( n - 4 ) ]$ ，输 $\\land x ( n ) = \\delta ( n ) -$ $\\delta ( n - 2 )$ ，求输出y(n)",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "三-7",
+      "kind": "计算",
+      "line": 135,
+      "primary": "K",
+      "tags": [
+        "K",
+        "J"
+      ],
+      "summary": "差分系统的频响和两种输入的输出",
+      "source": "../md/2024.md",
+      "source_excerpt": "7、考虑一因果线性时不变系统，其差分程为：",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2024,
+      "question": "三-8",
+      "kind": "计算",
+      "line": 147,
+      "primary": "K",
+      "tags": [
+        "K",
+        "I",
+        "B"
+      ],
+      "summary": "由离散阶跃响应求H(z)、h(n)、因果与稳定",
+      "source": "../md/2024.md",
+      "source_excerpt": "8、若一个LTI系统对的输 $\\land x ( n ) = u ( n )$ 时，输出",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-1",
+      "kind": "选择",
+      "line": 21,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "能量信号与功率信号的辨析",
+      "source": "../md/2025.md",
+      "source_excerpt": "1.下列说法不正确的是()",
+      "score": null,
+      "note": "δ的平方不能直接按普通函数能量积分理解"
+    },
+    {
+      "year": 2025,
+      "question": "一-2",
+      "kind": "选择",
+      "line": 66,
+      "primary": "B",
+      "tags": [
+        "B"
+      ],
+      "summary": "积分器的线性和时不变性",
+      "source": "../md/2025.md",
+      "source_excerpt": "2.系统的激励为x(t)，响应是y(t)，则 $y ( t ) = \\int _ { - \\infty } ^ { t } x ( \\tau ) d \\tau$ 为（）系统",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-3",
+      "kind": "选择",
+      "line": 122,
+      "primary": "H",
+      "tags": [
+        "H"
+      ],
+      "summary": "暂态、稳态、自由与强迫响应辨析",
+      "source": "../md/2025.md",
+      "source_excerpt": "3.因果线性时不变系统当输入为x(t)= u(t)时，全响应为 $y ( t ) = ( e ^ { - t } + 2 e ^ { - 2 t } + 1 . 5 ) u ( t )$ ，则不正",
+      "score": null,
+      "note": "原题部分指数印刷不一致"
+    },
+    {
+      "year": 2025,
+      "question": "一-4",
+      "kind": "选择",
+      "line": 138,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "卷积的尺度变换及幅度因子",
+      "source": "../md/2025.md",
+      "source_excerpt": "4.已知 $y _ { 1 } ( t ) = x ( t ) * h ( t ) = e ^ { - t } u ( t )$ ，则 $y _ { 2 } ( t ) = x ( a t ) * h ( a t ) = \\mathbf { \\Phi } ( \\mathbf { \\Phi } )$ ，其中 $a > 0$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-5",
+      "kind": "选择",
+      "line": 192,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "正弦信号最高频率的Hz换算",
+      "source": "../md/2025.md",
+      "source_excerpt": "5.连续周期信号 $x ( t ) = s i n ( { 1 0 0 } \\pi { t } )$ 的截止频率是()",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-6",
+      "kind": "选择",
+      "line": 212,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "频谱连续周期性、有限时长与谐波辨析",
+      "source": "../md/2025.md",
+      "source_excerpt": "6.下列说法正确的是()A、所有的连续周期信号的频谱都满足绝对可积B、存在一个有限长信号，它的频谱是带限的C、非周期连续时间信号的频谱是连续非周期的D、周期偶函数的傅里叶级数只有偶次谐波",
+      "score": null,
+      "note": "部分选项表述需限定非零信号"
+    },
+    {
+      "year": 2025,
+      "question": "一-7",
+      "kind": "选择",
+      "line": 230,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "实信号偶部对应频谱实部",
+      "source": "../md/2025.md",
+      "source_excerpt": "7.已知一实信号x(t)的傅里叶变换是 $X ( j \\omega ) = R ( \\omega ) + j I ( \\omega )$ ，则 $\\begin{array} { r } { y ( t ) = \\frac { 1 } { 2 } [ x ( t ) + x ( \\textrm { -- } t ) ] } \\end{array}$ 通过傅里",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-8",
+      "kind": "选择",
+      "line": 246,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D"
+      ],
+      "summary": "矩形频响与sinc输入的滤波输出",
+      "source": "../md/2025.md",
+      "source_excerpt": "8.设传输函数为为 $\\begin{array} { r } { H ( j \\omega ) = u ( \\omega + \\pi ) - u ( \\omega - \\pi ) } \\end{array}$ ，则输入 $\\begin{array} { r } { x ( t ) = \\frac { s i n ( 4 \\pi t ) } { \\pi t } } \\end{array}$ 时系统的零状态响",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-9",
+      "kind": "选择",
+      "line": 272,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "含延迟因子的拉普拉斯逆变换",
+      "source": "../md/2025.md",
+      "source_excerpt": "9.x(t) 经过拉普拉斯变换得到 $\\begin{array} { r } { X ( s ) = \\left( \\frac { 1 - e ^ { - s } } { s } \\right) ^ { 2 } } \\end{array}$ ，则x(t)为（）",
+      "score": null,
+      "note": "参考解析ROC未取最大域"
+    },
+    {
+      "year": 2025,
+      "question": "一-10",
+      "kind": "选择",
+      "line": 300,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "终值定理适用条件与振荡终值",
+      "source": "../md/2025.md",
+      "source_excerpt": "10.单边拉普拉斯变换为 $\\begin{array} { r } { X ( s ) = \\frac { 1 - e ^ { - 2 s } } { s \\left( s ^ { 2 } + 4 \\right) } } \\end{array}$ ，则x(t) 的终值 x(∞) 为()",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-11",
+      "kind": "选择",
+      "line": 316,
+      "primary": "I",
+      "tags": [
+        "I",
+        "B"
+      ],
+      "summary": "累加器的因果性与BIBO稳定性",
+      "source": "../md/2025.md",
+      "source_excerpt": "11.设离散时间LTI系统的单位脉冲响应为 $h ( n ) = u ( n )$ ，则系统是（）系统",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-12",
+      "kind": "选择",
+      "line": 334,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "实系数系统的零点共轭性",
+      "source": "../md/2025.md",
+      "source_excerpt": "12.某实函数的系统函数一个零点是1+j，则它一定包含的另一个零点是()",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-13",
+      "kind": "选择",
+      "line": 345,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "实序列Z变换的共轭性质",
+      "source": "../md/2025.md",
+      "source_excerpt": "13.实序列的 Z 变换一定是()",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "一-14",
+      "kind": "选择",
+      "line": 369,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "指数加权对应Z平面尺度变换",
+      "source": "../md/2025.md",
+      "source_excerpt": "14.已知 x(n) 的 Z 变换为 X(z)，则 $a ^ { n } x ( n )$ 的Z变换为（）",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-1",
+      "kind": "填空",
+      "line": 385,
+      "primary": "A",
+      "tags": [
+        "A"
+      ],
+      "summary": "冲激缩放和变上限积分",
+      "source": "../md/2025.md",
+      "source_excerpt": "1. $\\begin{array} { r } { \\int _ { - \\infty } ^ { t } \\delta ( 2 \\tau - 1 ) d \\tau = \\_ } \\end{array}$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-2",
+      "kind": "填空",
+      "line": 407,
+      "primary": "B",
+      "tags": [
+        "B",
+        "G"
+      ],
+      "summary": "右边衰减指数h(t)的稳定性",
+      "source": "../md/2025.md",
+      "source_excerpt": "2.连续LTI 系统的单位冲激响应为 $h ( t ) = t e ^ { - 2 t } u ( t )$ ，则系统（是/不是）稳定的【答案】是",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-3",
+      "kind": "填空",
+      "line": 417,
+      "primary": "D",
+      "tags": [
+        "D"
+      ],
+      "summary": "sinc积分与零频值",
+      "source": "../md/2025.md",
+      "source_excerpt": "$\\begin{array} { r } { 3 . S a ( t ) = \\frac { s i n t } { t } , } \\end{array}$ 则 $\\int _ { 0 } ^ { \\infty } S a ( t ) d t = -$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-4",
+      "kind": "填空",
+      "line": 441,
+      "primary": "D",
+      "tags": [
+        "D",
+        "C",
+        "F"
+      ],
+      "summary": "sinc卷积后频带宽度",
+      "source": "../md/2025.md",
+      "source_excerpt": "$4 . S a ( 1 0 \\pi t ) * S a ( 1 0 \\pi t )$ 的频带宽度为Hz",
+      "score": null,
+      "note": "解析忽略幅度常数但不影响带宽结论"
+    },
+    {
+      "year": 2025,
+      "question": "二-5",
+      "kind": "填空",
+      "line": 461,
+      "primary": "E",
+      "tags": [
+        "E"
+      ],
+      "summary": "负频率复指数的特征函数响应",
+      "source": "../md/2025.md",
+      "source_excerpt": "5.连续LTI系统的系统函数 $\\begin{array} { r } { H ( j \\omega ) = \\frac { 1 } { j \\omega + 2 } } \\end{array}$ ，激励为 $x ( t ) = e ^ { - j 2 t }$ 时的零状态响应为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-6",
+      "kind": "填空",
+      "line": 482,
+      "primary": "C",
+      "tags": [
+        "C"
+      ],
+      "summary": "由卷积型积分识别h(t)",
+      "source": "../md/2025.md",
+      "source_excerpt": "6.某 LTI 系统的输入输出关系为 $\\begin{array} { r } { y ( t ) = \\int _ { - \\infty } ^ { t } e ^ { ( - t - \\tau ) } x ( \\tau ) d \\tau } \\end{array}$ ，则系统的单位冲激响应为 $h ( t ) = _ { - }$ 【答案】 $e ^ { - t } u ( t )$",
+      "score": null,
+      "note": "核函数OCR为-t-τ；原PDF为-(t-τ)"
+    },
+    {
+      "year": 2025,
+      "question": "二-7",
+      "kind": "填空",
+      "line": 495,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D"
+      ],
+      "summary": "理想低通对多谐波输入的响应",
+      "source": "../md/2025.md",
+      "source_excerpt": "7.输入为 $x ( t ) = \\cos \\left( 2 \\pi t \\right) + s i n ( 6 \\pi t )$ ，当 $\\begin{array} { r } { h ( t ) = \\frac { s i n \\left( 4 \\pi t \\right) } { \\pi t } } \\end{array}$ 时，输出 y(t) =",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-8",
+      "kind": "填空",
+      "line": 517,
+      "primary": "F",
+      "tags": [
+        "F",
+        "D"
+      ],
+      "summary": "调制后最高频率与奈奎斯特间隔",
+      "source": "../md/2025.md",
+      "source_excerpt": "8.已知 x(t) 的频谱为 $X ( j \\omega ) = u ( \\omega + 2 ) - u ( \\omega - 2 )$ ，则x(t)cos(2t)的奈奎斯特采样间隔为【答案】 $\\frac { \\pi } { 4 }$ s",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-9",
+      "kind": "填空",
+      "line": 533,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "延迟后的单边拉普拉斯逆变换",
+      "source": "../md/2025.md",
+      "source_excerpt": "9.单边拉普拉斯变换 $\\begin{array} { r } { X ( s ) = \\frac { 2 s + 1 } { s ^ { 2 } } e ^ { - 2 s } } \\end{array}$ 的时域信号为x(t) =",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-10",
+      "kind": "填空",
+      "line": 559,
+      "primary": "G",
+      "tags": [
+        "G",
+        "B"
+      ],
+      "summary": "二阶系统临界稳定参数及延迟h(t)",
+      "source": "../md/2025.md",
+      "source_excerpt": "10.因果系统的系统函数为 $\\begin{array} { r } { H ( s ) = \\frac { e ^ { - s } } { s ^ { 2 } + ( k - 5 ) s + 1 } } \\end{array}$ ，当k=\\_时，系统临界稳定，此时系统的单位冲激响应为h(t) =",
+      "score": null,
+      "note": "临界稳定不等于BIBO稳定"
+    },
+    {
+      "year": 2025,
+      "question": "二-11",
+      "kind": "填空",
+      "line": 587,
+      "primary": "K",
+      "tags": [
+        "K"
+      ],
+      "summary": "给ROC的Z逆变换",
+      "source": "../md/2025.md",
+      "source_excerpt": "11.若 $\\begin{array} { r } { X ( z ) = \\frac { 4 z ^ { 2 } } { ( z + 1 ) ( z - 1 ) } , | z | > 1 } \\end{array}$ ，则 $x ( n ) = -$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "二-12",
+      "kind": "填空",
+      "line": 605,
+      "primary": "J",
+      "tags": [
+        "J"
+      ],
+      "summary": "离散周期余弦的DTFT冲激谱",
+      "source": "../md/2025.md",
+      "source_excerpt": "12.令 $\\begin{array} { r } { x ( n ) = c o s \\left( \\omega _ { 0 } n \\right) , \\frac { 2 \\pi } { \\omega _ { 0 } } } \\end{array}$ 为有理数，则x(n)的离散时间傅里叶变换为",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "三-1",
+      "kind": "计算",
+      "line": 619,
+      "primary": "H",
+      "tags": [
+        "H",
+        "G"
+      ],
+      "summary": "二阶微分方程的h(t)、零输入、零状态及全响应",
+      "source": "../md/2025.md",
+      "source_excerpt": "1.某因果LTI系统的微分方程为 $y ^ { \\prime \\prime } ( t ) + 4 y ^ { \\prime } ( t ) + 3 y ( t ) = x ( t )$ 若输入为 $x ( t ) = e ^ { - 2 t } u ( t )$ ，系统的起始状态为 $y ( 0 _ { - } ) = 1 , y ^ { \\prime } ( 0 _ { - } ) = 1$ ，求",
+      "score": null,
+      "note": "参考解析全响应公式有OCR错漏"
+    },
+    {
+      "year": 2025,
+      "question": "三-2",
+      "kind": "计算",
+      "line": 686,
+      "primary": "E",
+      "tags": [
+        "E",
+        "D"
+      ],
+      "summary": "线性相位理想高通反变换求h(t)",
+      "source": "../md/2025.md",
+      "source_excerpt": "2.下图是某理想高通滤波器的幅频特性和相频特性曲线，求其对应的单位冲激响应",
+      "score": null,
+      "note": "解析中间时移因子正负不一致"
+    },
+    {
+      "year": 2025,
+      "question": "三-3",
+      "kind": "计算",
+      "line": 734,
+      "primary": "D",
+      "tags": [
+        "D",
+        "A"
+      ],
+      "summary": "频域微分关系与Parseval求未知常数",
+      "source": "../md/2025.md",
+      "source_excerpt": "3.x(t) 的傅里叶变换为X(jω)，已知：",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "三-4",
+      "kind": "计算",
+      "line": 778,
+      "primary": "G",
+      "tags": [
+        "G"
+      ],
+      "summary": "枚举全部ROC并写双边拉普拉斯逆变换",
+      "source": "../md/2025.md",
+      "source_excerpt": "4.已知 $\\begin{array} { r } { X ( s ) = \\frac { 2 s + 4 } { s ^ { 2 } + 4 s + 3 } } \\end{array}$ ，求所有可能收敛域情况下对应的逆变换 $x ( t )$",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "三-5",
+      "kind": "计算",
+      "line": 817,
+      "primary": "G",
+      "tags": [
+        "G",
+        "E",
+        "B"
+      ],
+      "summary": "指数特征函数求参数、约零极点和稳定性",
+      "source": "../md/2025.md",
+      "source_excerpt": "5.某连续时间因果 LTI 系统，其单位冲激响应h(t)满足微分方程：",
+      "score": null,
+      "note": ""
+    },
+    {
+      "year": 2025,
+      "question": "三-6",
+      "kind": "计算",
+      "line": 875,
+      "primary": "G",
+      "tags": [
+        "G",
+        "E",
+        "D"
+      ],
+      "summary": "全通系统H(s)、零极点、幅相频响与稳定性",
+      "source": "../md/2025.md",
+      "source_excerpt": "6.某LTI系统的单位冲激响应为 $h ( t ) = \\delta ( t ) - 4 e ^ { - t } ( c o s t - s i n t ) u ( t )$",
+      "score": null,
+      "note": "相位分段端点与分支需自行校验"
+    },
+    {
+      "year": 2025,
+      "question": "三-7",
+      "kind": "计算",
+      "line": 937,
+      "primary": "K",
+      "tags": [
+        "K",
+        "J",
+        "B"
+      ],
+      "summary": "FIR差分方程、h(n)、DTFT及(-1)^n调制",
+      "source": "../md/2025.md",
+      "source_excerpt": "7.考虑一因果线性时不变系统，其差分方程为： $y ( n ) = x ( n ) + 3 x ( n - 1 ) + 2 x ( n - 2 )$",
+      "score": null,
+      "note": "中间Z表达式指数OCR错误"
+    },
+    {
+      "year": 2025,
+      "question": "三-8",
+      "kind": "计算",
+      "line": 985,
+      "primary": "K",
+      "tags": [
+        "K",
+        "J"
+      ],
+      "summary": "递归系统H(z)、h(n)、频响与余弦输出",
+      "source": "../md/2025.md",
+      "source_excerpt": "8.已知一个因果线性时不变系统：",
+      "score": null,
+      "note": "参考解析将相位表达不完整等同方法错误，需辨析"
+    },
+    {
+      "year": 2025,
+      "question": "三-9",
+      "kind": "计算",
+      "line": 1079,
+      "primary": "K",
+      "tags": [
+        "K",
+        "I",
+        "B"
+      ],
+      "summary": "稳定条件求h(n)，卷积与Z变换两法求阶跃响应",
+      "source": "../md/2025.md",
+      "source_excerpt": "9.已知一个稳定的LTI系统的系统函数 $\\begin{array} { r } { H ( z ) = \\frac { 1 } { 1 + \\frac { 1 } { 2 } z ^ { - 1 } } } \\end{array}$ ，设输入 $x ( n ) = u ( n )$",
+      "score": null,
+      "note": "参考解析一处把H的ROC写成Y的ROC；另有符号错漏"
+    }
+  ]
+}
