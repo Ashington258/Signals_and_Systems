@@ -1,0 +1,500 @@
+[
+  {
+    "question": "一-1",
+    "kind": "选择",
+    "line": 9,
+    "primary": "A",
+    "tags": [
+      "A"
+    ],
+    "summary": "冲激积分、缩放与筛选性质",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-2",
+    "kind": "选择",
+    "line": 20,
+    "primary": "A",
+    "tags": [
+      "A",
+      "D"
+    ],
+    "summary": "时间压缩的时长与音调",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-3",
+    "kind": "选择",
+    "line": 31,
+    "primary": "B",
+    "tags": [
+      "B"
+    ],
+    "summary": "尺度变换加常数的线性与时不变性",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-4",
+    "kind": "选择",
+    "line": 35,
+    "primary": "C",
+    "tags": [
+      "C"
+    ],
+    "summary": "连续卷积的双时移",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-5",
+    "kind": "选择",
+    "line": 46,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "全波整流余弦的基波有效值与频率",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-6",
+    "kind": "选择",
+    "line": 57,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "周期方波傅里叶频谱的性质",
+    "note": "原卷选项使用“收敛性”，未说明收敛对象。",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-7",
+    "kind": "选择",
+    "line": 68,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "半波反对称与奇偶次谐波",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-8",
+    "kind": "选择",
+    "line": 79,
+    "primary": "A",
+    "tags": [
+      "A",
+      "D"
+    ],
+    "summary": "幅度缩放、时间压缩对能量的影响",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-9",
+    "kind": "选择",
+    "line": 90,
+    "primary": "G",
+    "tags": [
+      "G",
+      "H"
+    ],
+    "summary": "含初始储能的电感和电容的s域等效电路",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-10",
+    "kind": "选择",
+    "line": 95,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "矩形频谱的傅里叶逆变换",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-11",
+    "kind": "选择",
+    "line": 102,
+    "primary": "G",
+    "tags": [
+      "G",
+      "D"
+    ],
+    "summary": "因果信号的拉普拉斯收敛域与傅里叶变换存在性",
+    "note": "普通傅里叶变换和广义变换的解释不同，原卷未限定。",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-12",
+    "kind": "选择",
+    "line": 113,
+    "primary": "F",
+    "tags": [
+      "F",
+      "A"
+    ],
+    "summary": "冲激串理想抽样的时域表达式",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-13",
+    "kind": "选择",
+    "line": 124,
+    "primary": "K",
+    "tags": [
+      "K",
+      "B"
+    ],
+    "summary": "Z变换收敛域与离散系统因果稳定性",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-14",
+    "kind": "选择",
+    "line": 135,
+    "primary": "I",
+    "tags": [
+      "I"
+    ],
+    "summary": "有限序列线性卷积长度",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "一-15",
+    "kind": "选择",
+    "line": 146,
+    "primary": "I",
+    "tags": [
+      "I",
+      "F"
+    ],
+    "summary": "抽样余弦的离散基本周期",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-1",
+    "kind": "填空",
+    "line": 159,
+    "primary": "A",
+    "tags": [
+      "A"
+    ],
+    "summary": "冲激筛选与积分",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-2",
+    "kind": "填空",
+    "line": 161,
+    "primary": "C",
+    "tags": [
+      "C",
+      "A"
+    ],
+    "summary": "单位阶跃响应求冲激响应",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-3",
+    "kind": "填空",
+    "line": 163,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "有限时长信号的零频值",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-4",
+    "kind": "填空",
+    "line": 165,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "频域偶对称与时域奇分量",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-5",
+    "kind": "填空",
+    "line": 167,
+    "primary": "D",
+    "tags": [
+      "D"
+    ],
+    "summary": "时域乘时间、反转与平移的变换性质",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-6",
+    "kind": "填空",
+    "line": 169,
+    "primary": "E",
+    "tags": [
+      "E",
+      "C",
+      "D"
+    ],
+    "summary": "串并联与延时支路的频域运算",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-7",
+    "kind": "填空",
+    "line": 172,
+    "primary": "E",
+    "tags": [
+      "E",
+      "D"
+    ],
+    "summary": "理想低通对双频正弦输入的响应",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-8",
+    "kind": "填空",
+    "line": 174,
+    "primary": "F",
+    "tags": [
+      "F",
+      "D",
+      "C"
+    ],
+    "summary": "sinc卷积的带宽与奈奎斯特率",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-9",
+    "kind": "填空",
+    "line": 176,
+    "primary": "E",
+    "tags": [
+      "E"
+    ],
+    "summary": "全通型频响的模",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-10",
+    "kind": "填空",
+    "line": 178,
+    "primary": "E",
+    "tags": [
+      "E"
+    ],
+    "summary": "全通型频响与无失真传输条件",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-11",
+    "kind": "填空",
+    "line": 180,
+    "primary": "G",
+    "tags": [
+      "G"
+    ],
+    "summary": "延迟指数分母的单边拉普拉斯逆变换",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-12",
+    "kind": "填空",
+    "line": 182,
+    "primary": "J",
+    "tags": [
+      "J",
+      "I"
+    ],
+    "summary": "有限冲激序列的DTFT零频值",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-13",
+    "kind": "填空",
+    "line": 184,
+    "primary": "K",
+    "tags": [
+      "K",
+      "J"
+    ],
+    "summary": "指数加权序列的双边Z变换",
+    "note": "",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-14",
+    "kind": "填空",
+    "line": 186,
+    "primary": "K",
+    "tags": [
+      "K",
+      "J"
+    ],
+    "summary": "离散系统函数与幅频特性",
+    "note": "原卷只写“它的模”，未指明单位圆、参数取值或频响存在条件。",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "二-15",
+    "kind": "填空",
+    "line": 188,
+    "primary": "K",
+    "tags": [
+      "K",
+      "I"
+    ],
+    "summary": "冲激卷积、时移与序列Z变换",
+    "note": "原卷题干混用x(n)、x(t)和连续冲激记号。",
+    "score": 2.3333333333333335
+  },
+  {
+    "question": "三-1",
+    "kind": "计算",
+    "line": 192,
+    "primary": "H",
+    "tags": [
+      "H",
+      "G",
+      "E"
+    ],
+    "summary": "由频率响应和非零初态求连续系统三种响应",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-2",
+    "kind": "计算",
+    "line": 194,
+    "primary": "G",
+    "tags": [
+      "G",
+      "C",
+      "H"
+    ],
+    "summary": "负反馈框图、冲激响应与零状态输出",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-3",
+    "kind": "计算",
+    "line": 198,
+    "primary": "E",
+    "tags": [
+      "E",
+      "D"
+    ],
+    "summary": "由高通幅相图求冲激响应及谐波输出",
+    "note": "原图通带平台没有标注数值增益。",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-4",
+    "kind": "计算",
+    "line": 203,
+    "primary": "E",
+    "tags": [
+      "E",
+      "D",
+      "C"
+    ],
+    "summary": "含sinc乘积的级联系统冲激响应",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-5",
+    "kind": "计算",
+    "line": 206,
+    "primary": "G",
+    "tags": [
+      "G",
+      "E"
+    ],
+    "summary": "由两个积分器的反馈框图求频响",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-6",
+    "kind": "计算",
+    "line": 209,
+    "primary": "G",
+    "tags": [
+      "G",
+      "C",
+      "E",
+      "B"
+    ],
+    "summary": "带卷积项的微分方程、收敛域、稳定性与指数输入",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-7",
+    "kind": "计算",
+    "line": 217,
+    "primary": "K",
+    "tags": [
+      "K"
+    ],
+    "summary": "按全部收敛域求双边Z逆变换",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-8",
+    "kind": "计算",
+    "line": 219,
+    "primary": "K",
+    "tags": [
+      "K",
+      "B"
+    ],
+    "summary": "由差分关系构造逆系统并枚举收敛域与冲激响应",
+    "note": "",
+    "score": 8.88888888888889
+  },
+  {
+    "question": "三-9",
+    "kind": "计算",
+    "line": 224,
+    "primary": "K",
+    "tags": [
+      "K",
+      "I"
+    ],
+    "summary": "有限门序列与因果指数系统的Z变换和输出",
+    "note": "原卷条件为0<n≤N−1，不含n=0。",
+    "score": 8.88888888888889
+  }
+]
