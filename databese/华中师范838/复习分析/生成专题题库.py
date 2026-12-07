@@ -1,6 +1,7 @@
 """从逐题编码构建专题题库。仅标准库；原真题保持不变。
 
-首次运行：python 生成专题题库.py
+追加2026卷：先运行生成统计.py，再运行 python 生成专题题库.py --append-year 2026。
+首次运行：python 生成专题题库.py（题库原址生成，旧日程单独写入 历史/D系列/30天题库）
 重新生成：python 生成专题题库.py --force（会覆盖题库中的手写作答/勾选，请先备份）
 """
 from pathlib import Path
@@ -13,8 +14,29 @@ import re
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 OUT = BASE / '专题题库'
-ACTIVE_D1 = BASE.parent.parent / 'D1' / '学习.md'
-ACTIVE_D1_LINK = Path(os.path.relpath(ACTIVE_D1, OUT)).as_posix()
+ROOT = BASE.parent.parent
+ARCHIVE = ROOT / '历史' / 'D系列' / '30天题库'
+ARCHIVED_NAMES = {'00_总任务板.md', '错题复测板.md', *(f'D{i}.md' for i in range(1, 31))}
+
+
+def output_path(name):
+    return (ARCHIVE if name in ARCHIVED_NAMES else OUT) / name
+
+
+def relative(target, folder):
+    return Path(os.path.relpath(target, folder)).as_posix()
+
+
+DAYS_FROM_BANK = relative(ARCHIVE, OUT)
+BANK_FROM_DAYS = relative(OUT, ARCHIVE)
+
+
+def study_links(folder):
+    study = ROOT / '五板块学习'
+    return ' · '.join(f'[{title}]({relative(study / (title + ".md"), folder)})'
+                      for title in ('学习计划', '执行约束'))
+
+
 DB = json.loads((HERE/'逐题编码.json').read_text(encoding='utf-8'))
 ROWS = DB['questions']
 TOPICS = DB['topics']
@@ -29,8 +51,8 @@ FILES = {}
 def emit(path, text):
     FILES[str(path)] = text.rstrip()+'\n'
 
-def source_link(r, parent=0, answer=False):
-    prefix='../'*(parent+1)
+def source_link(r, folder=OUT, answer=False):
+    prefix=relative(BASE, folder) + '/'
     n=ANSWER_LINES.get(r['year'],{}).get(r['question']) if answer else r['line']
     fragment=f'#L{n}' if n else ''
     return f"{prefix}md/{r['year']}.md{fragment}"
@@ -56,7 +78,7 @@ answer_map(2013,['二-1','二-2','三','四','五','六'],[182,182,202,218,234,2
 answer_map(2014,['二-1','二-2','三','四','五'],[182,182,202,216,233])
 answer_map(2015,['二-1','二-2','三','四','五','六'],[205,205,217,231,239,258])
 answer_map(2017,[f'二-{i}' for i in range(1,6)],[168,190,190,190,190])
-answer_map(2020,['二-1','二-2','三','四','六'],[180,198,206,232,244])
+answer_map(2020,['二-1','二-2','三','四','六'],[180,198,206,207,244])
 answer_map(2021,['二-1','二-2']+[f'三-{i}' for i in range(1,6)],[188,196,204,206,214,224,240])
 answer_map(2022,[str(i) for i in range(1,12)],[82,92,138,168,176,254,330,370,387,409,419])
 answer_map(2023,[f'一-{i}' for i in range(1,16)],[146,188,208,221,260,268,278,288,297,312,322,345,358,368,378])
@@ -195,6 +217,7 @@ CHECKS = {
     '2017-2-3':r'按所见题干，$X(s)=2(s+2)/[(s+1)(s+3)]$，$Y(s)=2/[(s+1)(s+2)]$，故 $H(s)=(s+3)/(s+2)^2$，而不是原解析中的 $1/(s+2)$。在取因果系统时 $h(t)=(1+t)e^{-2t}u(t)$，微分方程为 $y^{\prime\prime}+4y^\prime+4y=x^\prime+3x$。频响由 $s=j\omega$ 得到。',
     '2020-1-4':r'本卡明确采用题干 $x(t/2)$，最高角频率 $\omega_m/2$，临界间隔 $2\pi/\omega_m$。原解析混入了 $x(t/4)$ 的答案。',
     '2020-1-10':r'由题干 $x(t)=\delta(t+2)-\delta(t-2)$，$X(j\omega)=e^{j2\omega}-e^{-j2\omega}=2j\sin2\omega$。原短答案写成 $2\cos2\omega$，与题干不符。',
+    '2020-4':'本题H(s)=(s-2)/[(s+2)(s+3)]的对应解析实际位于原文件“第三题解”，并非后面的“第四题解”。在零状态、因果系统及右边输入条件下，已知输出e^{-3t}u(t)时，X(s)=(s+2)/(s-2)=1+4/(s-2)，应有x(t)=δ(t)+4e^{2t}u(t)，ROC为Re(s)>2；原解析最后一行误写成衰减指数e^{-2t}，与上一行分式矛盾。原题未明确ROC，采用其他约定时须另行说明。',
     '2021-1-6':r'''令 $X(j\omega)=1/(2+j\omega)^2$。
 
 - $X(j2\omega)=1/(2+j2\omega)^2$。
@@ -281,7 +304,6 @@ DAY_DATA = [
  (30,'最后复测与薄弱点收口','B11 B06 B07 B09','B05 B10','优先复测实际错题；公式和条件卡；连续离散各一道','能独立完成标准题；只留明确薄弱点，不新增大章。'),
 ]
 
-DAY_FILES = {d[0]:f'D{d[0]}.md' for d in DAY_DATA}
 STAGE_TESTS = {
     4:'2012-1-1 2017-1-1 2023-1-1 2024-1-1 2023-1-12 2024-1-12 2020-1-1 2021-1-1 2021-1-2 2017-1-2',
     10:'2014-1-3 2014-1-4 2020-1-10 2023-1-8 2012-1-6 2020-1-6 2012-1-2 2015-1-3 2014-1-5 2020-1-11',
@@ -305,20 +327,20 @@ def title(ident):
 def clean_images(text,prefix):
     return re.sub(r'(?P<lead>\]\(|src=[\"\'])images/',lambda m:m.group('lead')+prefix+'md/images/',text)
 
-def extract_stems():
+def extract_stems(rows):
     stems={}
-    for year in sorted({r['year'] for r in ROWS}):
+    for year in sorted({r['year'] for r in rows}):
         source=(BASE/'md'/f'{year}.md').read_text(encoding='utf-8')
         lines=source.splitlines(keepends=True)
         offsets=[0]
         for line in lines: offsets.append(offsets[-1]+len(line))
-        yr=[r for r in ROWS if r['year']==year]
+        yr=[r for r in rows if r['year']==year]
         starts=[]
         for r in yr:
             off=offsets[r['line']-1]
             if year==2017 and r['question']=='二-4':off+=lines[r['line']-1].index('4、如图4')
             starts.append(off)
-        last=source.find('## 二、参考答案与解析')
+        last=source.find('## 二、参考答案与解析') if year <= 2025 else -1
         if last<0:last=len(source)
         for n,r in enumerate(yr):
             ident=key(year,r['question'])
@@ -335,9 +357,13 @@ def extract_stems():
                     chunk=chunk.split('(1)对微分方程作拉普拉斯变换')[0].strip()
                 if r['question']=='三-9':
                     chunk=chunk.split('(1) $')[0].strip()
-            # 删除属于下一大类的标题；保留题内的小问标题内容。
-            chunk=re.sub(r'(?m)^#{1,6}\s*[一二三四五六七八九十]+、(?:选择题|填空题|画图题|计算题)?\s*$','',chunk)
-            chunk=re.sub(r'(?m)^#{1,6}\s*([123]、)',r'\1',chunk)
+            if year == 2026:
+                # 分节标题位于上一题和下一题之间，仅剔除题尾的卷面分节标题。
+                chunk = re.sub(r'\n##[ \t]+[一二三四五六七八九十]+[、．.][^\n]*\Z', '', chunk).rstrip()
+            if year <= 2025:
+                # 旧卷整理时删除下一大类标题，保留题内的小问标题。
+                chunk=re.sub(r'(?m)^#{1,6}\s*[一二三四五六七八九十]+、(?:选择题|填空题|画图题|计算题)?\s*$','',chunk)
+                chunk=re.sub(r'(?m)^#{1,6}\s*([123]、)',r'\1',chunk)
             chunk=chunk.strip()
             if ident in REPAIRS:chunk=REPAIRS[ident]
             if ident=='2023-3-1':
@@ -392,7 +418,11 @@ def answer_entry(ident):
     block=['## '+title(ident),'','<a id="'+ident+'"></a>','']
     if ident in PENDING:block += ['> 待核材料：'+PENDING[ident],'']
     if ident in CHECKS:block += ['**核对说明 / 已校正结果**','',CHECKS[ident],'']
-    if r['question'] in ANSWER_LINES.get(r['year'],{}):
+    if ident == '2020-4':
+        review = relative(ROOT / '历史' / 'S系列' / '冲刺学习' / 'S03' / '答案.md', OUT)
+        line = ANSWER_LINES[2020]['四']
+        block += [f'[查看对应原参考解析：2020年“第三题解”，L{line}]({source_link(r, answer=True)})。完整因果训练与推导见[S03答案]({review})。', '']
+    elif r['question'] in ANSWER_LINES.get(r['year'],{}):
         line=ANSWER_LINES[r['year']][r['question']]
         block += [f"[查看原参考解析：{r['year']}年 {r['question']}，L{line}]({source_link(r,answer=True)})。部分老卷画图题共用解析段，进入后按本题号查找。",'']
     else:
@@ -404,7 +434,8 @@ def answer_entry(ident):
 def question_block(ident, stems, location='board', task=None):
     r=BY_ID.get(ident)
     folder=location=='card'
-    prefix='../../' if folder else '../'
+    directory = OUT / '题目卡' if folder else ARCHIVE
+    prefix = relative(BASE, directory) + '/'
     stem=SUPP[ident]['question'] if ident in SUPP else stems[ident]
     parts=[]
     if task:parts += ['**本日范围：** '+task,'']
@@ -412,42 +443,43 @@ def question_block(ident, stems, location='board', task=None):
     if ident in REPAIRS:parts += ['> 整理题干：已修正可确认的OCR错误或补全设问；改为直接求解/专题训练的地方在题内说明。原文可由来源链接回查。','']
     parts += [clean_images(stem,prefix),'']
     if r:
-        parts += [f"来源：[{r['year']}年 {r['question']}，L{r['line']}]({source_link(r,parent=int(folder))})；主考点：{TOPICS[r['primary']]}。",'']
+        parts += [f"来源：[{r['year']}年 {r['question']}，L{r['line']}]({source_link(r, folder=directory)})；主考点：{TOPICS[r['primary']]}。",'']
     else:parts += ['来源：自编补充题，用于变式或替代待核材料；不计入214道真题。','']
-    base='../' if folder else ''
+    base=relative(OUT, directory) + '/'
     parts += ['**作答区**','', '> 我的推导 / 图形 / 答案：','>','> 用时：____分钟；首次/已见：____；独立完成/部分完成/未完成：____。','',
               '- [ ] 已独立作答','- [ ] 已核对条件、符号、系数和支撑','- [ ] 错题已登记，安排D+2、D+7复测','',
               '<details>','<summary>卡住时查看起手提示</summary>','',HINTS[SUPP[ident]['topic'] if ident in SUPP else r['primary']],'','</details>','',
               f'[做完后查看核对说明及原解析]({base}解析索引.md#{ident})']
-    if not folder:parts += [f' · [单题卡](题目卡/{ident}.md)']
+    if not folder:parts += [f' · [单题卡]({base}题目卡/{ident}.md)']
     parts += ['']
     return '\n'.join(parts)
 
-def build():
-    stems=extract_stems()
+def build_legacy():
+    legacy = {i:r for i,r in BY_ID.items() if r['year'] <= 2025}
+    stems=extract_stems(legacy.values())
     required={d[0]:expand(d[2]) for d in DAY_DATA}
     optional={d[0]:expand(d[3]) for d in DAY_DATA}
     primaryday={}
     for d in DAY_DATA:
         for ident in required[d[0]]:primaryday.setdefault(ident,d[0])
-    for ident,r in BY_ID.items():primaryday.setdefault(ident,entry_day(r))
+    for ident,r in legacy.items():primaryday.setdefault(ident,entry_day(r))
     for ident in SUPP:assert ident in primaryday,(ident,'supplement without required day')
     pools=defaultdict(list)
-    for ident,r in BY_ID.items():
+    for ident,r in legacy.items():
         day=entry_day(r)
         if ident not in required[day] and ident not in optional[day]:pools[day].append(ident)
 
     # 独立题卡：保留全部214题与11道明确标识的自编题。
-    for ident in [*BY_ID,*SUPP]:
+    for ident in [*legacy,*SUPP]:
         day=primaryday[ident]
-        text=f'# {title(ident)}\n\n[总任务板](../00_总任务板.md) · [首次任务 D{day}](../D{day}.md) · [专题总索引](../专题索引.md)\n\n'
+        text=f'# {title(ident)}\n\n[历史总任务板](../{DAYS_FROM_BANK}/00_总任务板.md) · [首次任务 D{day}](../{DAYS_FROM_BANK}/D{day}.md) · [专题总索引](../专题索引.md)\n\n'
         if ident.startswith('2025-'):text+='> 本卷建议保留到D28首次限时训练，提前查看请在作答时标记“已见”。\n\n'
         emit(f'题目卡/{ident}.md',text+question_block(ident,stems,'card'))
 
     # 解析按题号集中，答案与练习题干分开；仅对列明题目给出复核结果。
-    ans=['# 解析索引与核对说明','','[返回总任务板](00_总任务板.md)','','先独立作答，再按编号查此页。214道真题全部提供来源入口；原解析不是逐题重写的标准答案，仍可能有OCR和方法错误。列有“核对说明”的项目给出已确认的纠正；11道自编题提供独立参考答案。', '',
-         '2025相关内容位于后部，建议D28后再查看。本页不将原资料缺失的分值自行补齐。标准Markdown阅读器若不支持源文件行号锚点，打开文件后按年份、题号及L行号定位。','']
-    for ident in [*BY_ID,*SUPP]:ans+=answer_entry(ident)
+    ans=['# 解析索引与核对说明','',f'[专题索引](专题索引.md) · [历史总任务板]({DAYS_FROM_BANK}/00_总任务板.md)','','先独立作答，再按编号查此页。214道真题全部提供来源入口；原解析不是逐题重写的标准答案，仍可能有OCR和方法错误。列有“核对说明”的项目给出已确认的纠正；11道自编题提供独立参考答案。', '',
+         '2025相关内容位于后部，旧日程将其安排在D28。2023—2026卷的[逐题训练估分](../复习分析/逐题考点索引.md)按老师约数折算，原解析未给官方逐题评分细则。标准Markdown阅读器若不支持源文件行号锚点，打开文件后按年份、题号及L行号定位。','']
+    for ident in [*legacy,*SUPP]:ans+=answer_entry(ident)
     emit('解析索引.md','\n'.join(ans))
 
     # 每天直接嵌入必做题干和题设图片，不要求先翻源卷。
@@ -461,8 +493,9 @@ def build():
                f'必做{len(req)}题；指定选做{len(opt)}题。同题在复测/整卷中重复出现时沿用原编号，不另算新题。','',
                '## 任务板','', '- [ ] 闭卷回忆到期错题和前置公式','- [ ] 完成下列知识清单','- [ ] 独立完成必做题并记录用时','- [ ] 对照解析入口订正','- [ ] 登记实际错题并设置D+2、D+7复测','',
                '## 必备知识与方法','']
-        if day==1 and ACTIVE_D1.exists():
-            lines[2:2]=[f'**独立学习入口：[D1工作文件夹：知识点 → 参考详解 → 独立练习 → 答案]({ACTIVE_D1_LINK})。** 下方保留原题目任务板，方便回查真题。','']
+        if day in (1, 2):
+            note = '下方保留原题目任务板，方便回查真题。' if day == 1 else '学习包保留下方5道必做题，补充缩放、求导训练；下方仍保留原题目任务板，方便回查真题。'
+            lines[2:2]=[f'**独立学习入口：[D{day}工作文件夹：知识点 → 参考详解 → 独立练习 → 答案](../D{day}/学习.md)。** {note}','']
         lines+=['- [ ] '+s for s in knowledge.split('；')]
         if day in [23,25,28]:
             lines+=['','## 限时规则','','本日180分钟只用于闭卷作答，订正放在次日。选择/填空先做，计算题写出可确定步骤；材料待核题不计诊断对错。']
@@ -476,48 +509,51 @@ def build():
             lines += ['',f'<a id="{ident}"></a>','',f'## 必做 {n} · {title(ident)}','',question_block(ident,stems)]
         lines+=['','## 指定选做 / 变式入口','']
         if opt:
-            lines+=['- [ ] ['+title(i)+f'](题目卡/{i}.md)'+('【待核，只作辨析】' if i in PENDING else '') for i in opt]
+            lines+=['- [ ] ['+title(i)+f']({BANK_FROM_DAYS}/题目卡/{i}.md)'+('【待核，只作辨析】' if i in PENDING else '') for i in opt]
         else:lines+=['无额外指定题。先完成必做及实际错题复测。']
         if pools[day] and day<23:
             lines+=['','## 同专题拓展池（不计当日必做量）','', '完成必做仍有余力时按薄弱点选1—2题；待核题先不纳入验收。','']
-            lines+=['- [ ] ['+title(i)+f'](题目卡/{i}.md)'+('【待核】' if i in PENDING else '') for i in pools[day]]
+            lines+=['- [ ] ['+title(i)+f']({BANK_FROM_DAYS}/题目卡/{i}.md)'+('【待核】' if i in PENDING else '') for i in pools[day]]
         if day in STAGE_TESTS:
             lines+=['','## 阶段复测：固定10题','','以下为已学题的闭卷复测，计入当天练习/复测时段，不额外增加3小时以外的学习时间；目标至少8/10。先遮住之前作答，做完再查看解析。','']
-            lines+=['- [ ] ['+title(i)+f'](题目卡/{i}.md)' for i in expand(STAGE_TESTS[day])]
+            lines+=['- [ ] ['+title(i)+f']({BANK_FROM_DAYS}/题目卡/{i}.md)' for i in expand(STAGE_TESTS[day])]
         lines+=['','## 今日收口','','- [ ] 达到今日目标；未达到时记录具体模板','- [ ] 至少写下一条本日易错条件','',
                 '| 必做完成 | 独立正确 | 部分完成 | 未完成 | 待核排除 | 总用时 |','|---|---|---|---|---|---|','| / | / | / | / | / | 分钟 |','',
                 '今日最弱模板：____。下一次复测：D____ / D____。','',
-                '[登记错题](错题复测板.md) · [解析索引](解析索引.md) · [回总任务板](00_总任务板.md)']
+                f'[登记错题](错题复测板.md) · [解析索引]({BANK_FROM_DAYS}/解析索引.md) · [回总任务板](00_总任务板.md)']
         emit(f'D{day}.md','\n'.join(lines))
 
-    readme=['# 30天专题题库 · 总任务板','','[从D1开始](D1.md) · [按专题找题](专题索引.md) · [错题复测](错题复测板.md) · [材料待核](材料待核清单.md) · [解析索引](解析索引.md)','',
+    readme=['# 30天专题题库 · 总任务板','','现行五板块学习：' + study_links(ARCHIVE), '', f'[从D1开始](D1.md) · [按专题找题]({BANK_FROM_DAYS}/专题索引.md) · [错题复测](错题复测板.md) · [材料待核]({BANK_FROM_DAYS}/材料待核清单.md) · [解析索引]({BANK_FROM_DAYS}/解析索引.md)','',
             '**规模：214道真题 + 11道自编补充题。** 每天的必做题已嵌入题干和题设图片；每题另有独立题卡。保留年份、原题号、源文件行号，不把复测重复次数当成新题数。','',
             '按每天3小时使用。先做必做，再订正；拓展池按薄弱点选题，不要求清空。答案以独立页面链接提供，题内只有默认收起的起手提示。作答可写在每天的“作答区”，也可只在题卡写一份并在任务板记录完成。两处作答区不会自动同步。','',
             '题干整理以原材料为基础；能确定的OCR错误和设问补充已标“整理题干”，改编运算/选项的题也会明示。材料待核题保留入库，但不作达标扣分项。原解析未全部重新证明，已知冲突可在解析索引查看纠正。','',
-            '2025卷保留到D28，题卡与索引仍可打开；提前看过请标“已见”。无可靠单题分值，不将完成率直接换算为150分成绩。','',
+            '2025卷保留到D28，题卡与索引仍可打开；提前看过请标“已见”。2023—2026卷可按老师约数作训练估分。完成率另计，官方单题评分细则待核。','',
             '## D1—D30任务板','','| 完成 | 日程 | 专题任务 | 必做数量 | 核心结果 |','|---|---|---|---:|---|']
     for day,theme,_,_,_,accept in DAY_DATA:
-        if day==1 and ACTIVE_D1.exists():
-            readme += [f'| [ ] | [D1]({ACTIVE_D1_LINK}) | 系统性质：独立学习与练习包 | 10道练习＋6组例题 | 学定义、看详解、独立练习并订正；原题板仍在D1.md。 |']
+        if day==1:
+            readme += [f'| [ ] | [D1](../D{day}/学习.md) | 系统性质：独立学习与练习包 | 10道练习＋6组例题 | 学定义、看详解、独立练习并订正；原题板仍在D1.md。 |']
+        elif day==2:
+            readme += ['| [ ] | [D2](../D2/学习.md) | 冲激、阶跃与波形：独立学习与练习包 | 10道练习＋6组例题 | 保留原5道必做，补充缩放与求导；至少16/20，图形关键点订正正确；歧义题只作辨析。 |']
         else:
             readme += [f'| [ ] | [D{day}](D{day}.md) | {theme} | {len(required[day])} | {accept} |']
+    analysis = relative(HERE, ARCHIVE)
     readme+=['','## 使用顺序','','1. 打开当日D文件，勾选知识清单，先独立写必做题。','2. 做完点击“核对说明及原解析”，按真题题号定位；已知解析错误以核对说明为准。','3. 把真实错题记入错题复测板，D+2、D+7重新独立作答。','4. 订正日优先替换为实际错题；整卷日保留已见题标记。','',
              '基础进度：D1—D4；连续傅里叶与应用：D5—D10；连续系统计算：D11—D16；离散系统：D17—D22；限时与订正：D23—D30。','',
-             '## 来源与维护','','[统计依据](../复习分析/考频分析与复习重点.md) · [原30天计划](../复习分析/30天重点复习计划.md) · [逐题底表](../复习分析/逐题考点索引.md)','',
-             '原真题与解析文件没有改动。题库由[生成脚本](../复习分析/生成专题题库.py)生成；重复运行默认拒绝覆盖。使用`--force`会覆盖题库中的勾选和手写作答，需先备份。题库采用普通Markdown，建议在支持数学公式和本地图片的编辑器中阅读。源文件行号锚点若不能跳转，可按题号搜索。']
+             '## 来源与维护','',f'[各年训练配分]({analysis}/题型与考点统计表.md) · [近五年高频考点分值覆盖]({analysis}/近五年高频考点分值覆盖.md) · [已停用配分报告]({analysis}/2026配分与近四年对照.md) · [截至2025卷的考频分析]({analysis}/考频分析与复习重点.md) · [原30天计划](../30天重点复习计划.md) · [逐题底表]({analysis}/逐题考点索引.md)','',
+             f'原真题与解析文件没有改动。题库由[生成脚本]({analysis}/生成专题题库.py)生成；重复运行默认拒绝覆盖。使用`--force`会覆盖题库中的勾选和手写作答，需先备份。题库采用普通Markdown，建议在支持数学公式和本地图片的编辑器中阅读。源文件行号锚点若不能跳转，可按题号搜索。']
     emit('00_总任务板.md','\n'.join(readme))
 
-    ix=['# 专题索引','','[总任务板](00_总任务板.md)','','每题只按主考点列一次；附带考点在原统计底表可查。2025题目保留D28使用。214道真题均有题干卡，11道自编题单列。','']
+    ix=['# 专题索引','','现行五板块学习：' + study_links(OUT), '', f'[解析索引](解析索引.md) · [材料待核](材料待核清单.md) · [历史总任务板]({DAYS_FROM_BANK}/00_总任务板.md)','','每题只按主考点列一次；附带考点在原统计底表可查。旧日程将2025题目安排在D28。214道真题均有题干卡，11道自编题单列。','']
     for t,name in TOPICS.items():
-        items=[(i,r) for i,r in BY_ID.items() if r['primary']==t]
+        items=[(i,r) for i,r in legacy.items() if r['primary']==t]
         ix += [f'## {t} · {name} · {len(items)}题','','| 编号 | 题目 | 首次必做/专题入口 | 状态 |','|---|---|---|---|']
-        for ident,r in items:ix += [f'| {ident} | [{title(ident)}](题目卡/{ident}.md) | [D{primaryday[ident]}](D{primaryday[ident]}.md) | '+('材料待核' if ident in PENDING else '整理题干' if ident in REPAIRS else '保留原题干')+' |']
+        for ident,r in items:ix += [f'| {ident} | [{title(ident)}](题目卡/{ident}.md) | [D{primaryday[ident]}]({DAYS_FROM_BANK}/D{primaryday[ident]}.md) | '+('材料待核' if ident in PENDING else '整理题干' if ident in REPAIRS else '保留原题干')+' |']
         ix+=['']
     ix+=['## 自编补充题（不计入真题考频）','']
-    ix+=['- ['+title(i)+f'](题目卡/{i}.md) · [D{primaryday[i]}](D{primaryday[i]}.md)' for i in SUPP]
+    ix+=['- ['+title(i)+f'](题目卡/{i}.md) · [D{primaryday[i]}]({DAYS_FROM_BANK}/D{primaryday[i]}.md)' for i in SUPP]
     emit('专题索引.md','\n'.join(ix))
 
-    pending=['# 材料待核清单','','[总任务板](00_总任务板.md)','','以下题目保留原文以便回查，不计入达标扣分。待核仅表示当前材料不能可靠作标准题，不表示考点可以不学。','', '| 编号 | 题卡 | 原因 |','|---|---|---|']
+    pending=['# 材料待核清单','',f'[专题索引](专题索引.md) · [历史总任务板]({DAYS_FROM_BANK}/00_总任务板.md)','','以下题目保留原文以便回查，不计入达标扣分。待核仅表示当前材料不能可靠作标准题，不表示考点可以不学。','', '| 编号 | 题卡 | 原因 |','|---|---|---|']
     pending += [f'| {i} | [{title(i)}](题目卡/{i}.md) | {note} |' for i,note in PENDING.items()]
     pending += ['','## 已作明确整理的题干','', '下列题卡明确标示了整理/改编，原文仍可回查。','']
     pending += ['- ['+title(i)+f'](题目卡/{i}.md)' for i in REPAIRS]
@@ -545,39 +581,159 @@ def build():
 ''')
     manifest={
         'source_questions':214,'supplements':len(SUPP),'pending_questions':len(PENDING),
-        'days':[dict(day=d[0],theme=d[1],file=f'D{d[0]}.md',required=required[d[0]],optional=optional[d[0]]) for d in DAY_DATA],
-        'questions':[dict(id=i,year=r['year'],question=r['question'],primary=r['primary'],first_day=primaryday[i],file=f'题目卡/{i}.md',pending=i in PENDING,edited=i in REPAIRS) for i,r in BY_ID.items()],
+        'days':[dict(day=d[0],theme=d[1],file=f'{DAYS_FROM_BANK}/D{d[0]}.md',required=required[d[0]],optional=optional[d[0]]) for d in DAY_DATA],
+        'questions':[dict(id=i,year=r['year'],question=r['question'],primary=r['primary'],first_day=primaryday[i],file=f'题目卡/{i}.md',pending=i in PENDING,edited=i in REPAIRS,score=r['score']) for i,r in legacy.items()],
         'supplement_ids':list(SUPP),
     }
     emit('题库索引.json',json.dumps(manifest,ensure_ascii=False,indent=2))
 
-def validate():
+def index_text(name):
+    if name in FILES:
+        return FILES[name]
+    return output_path(name).read_text(encoding='utf-8')
+
+
+def append_section(name, year, body):
+    text = index_text(name)
+    start, end = f'<!-- paper-{year} -->', f'<!-- /paper-{year} -->'
+    section = '\n'.join([start, *body, end])
+    if start in text or end in text:
+        if section not in text:
+            raise ValueError(f'{name} 的{year}卷索引段已存在且内容不同，保留现有内容')
+    else:
+        text = text.rstrip('\n') + '\n\n' + section + '\n'
+    FILES[name] = text
+
+
+def card_score(score):
+    return f'训练估分 {score:.2f} 分（老师约数）' if score is not None else '训练估分待核'
+
+
+def sync_card_score(path, score):
+    # 只替换题头的已有配分字段，原样保留作答、手改和换行。
+    with path.open(encoding='utf-8', newline='') as stream:
+        text = stream.read()
+    header, divider, answer = text.partition('## 作答区')
+    updated = re.sub(r'(?m)^(?:参考分|训练估分)(?: [\d.]+ 分(?:（老师约数）)?|待核)(?=\r?$)',
+                     card_score(score), header, count=1)
+    if updated != header:
+        path.write_text(updated + divider + answer, encoding='utf-8', newline='')
+
+
+def append_paper(year):
+    rows = [r for r in ROWS if r['year'] == year]
+    if not rows:
+        raise ValueError(f'逐题编码.json 中没有{year}年记录，请先运行生成统计.py')
+    ids = [key(year, r['question']) for r in rows]
+    if len(set(ids)) != len(rows) or any(not re.fullmatch(r'[\w-]+', i) for i in ids):
+        raise ValueError(f'{year}卷题卡编号重复或含非法路径字符')
+    stems = extract_stems(rows)
+    manifest = json.loads(index_text('题库索引.json'))
+    indexed = {r['id']:r for r in manifest['questions']}
+    for ident, item in indexed.items():
+        item['score'] = BY_ID[ident]['score']
+    topic_index = [f'<a id="paper-{year}"></a>', '', f'## {year} 年独立卷 · {len(rows)}题', '',
+                   f'[题面](../md/{year}.md) · [逐题来源与训练估分](../复习分析/逐题考点索引.md) · [近五年高频考点分值覆盖](../复习分析/近五年高频考点分值覆盖.md)', '']
+    answers = [f'<a id="paper-{year}"></a>', '', f'## {year} 年解析情况', '',
+               f'[题面](../md/{year}.md) · [返回本卷题卡](专题索引.md#paper-{year})', '']
+    for ident, r in zip(ids, rows):
+        if r.get('answer_line') is not None:
+            ANSWER_LINES.setdefault(year,{})[r['question']] = r['answer_line']
+        name = f'题目卡/{ident}.md'
+        score = r['score']
+        card = [f'# {title(ident)}', '', f'[历史总任务板](../{DAYS_FROM_BANK}/00_总任务板.md) · [本卷题卡](../专题索引.md#paper-{year})', '',
+                card_score(score), '', clean_images(stems[ident], '../../'), '',
+                f"来源：[{year}年 {r['question']}，L{r['line']}]({source_link(r, folder=OUT / '题目卡')}) · 主考点：{TOPICS[r['primary']]}。", '',
+                '## 作答区', '', '> 我的推导 / 图形 / 答案：', '', f'[解析情况](../解析索引.md#{ident})']
+        emit(name, '\n'.join(card))
+        answers.extend(answer_entry(ident))
+        item = dict(id=ident, year=year, question=r['question'], primary=r['primary'], first_day=None,
+                    file=name, pending=ident in PENDING, edited=ident in REPAIRS, score=score, answer_line=r.get('answer_line'))
+        if ident not in indexed:
+            manifest['questions'].append(item)
+        elif any(indexed[ident].get(k) != v for k,v in item.items()):
+            raise ValueError(f'题库索引.json 中的 {ident} 与逐题编码不符')
+    for topic, label in TOPICS.items():
+        items = [i for i in ids if BY_ID[i]['primary'] == topic]
+        if items:
+            topic_index += [f'### {topic} · {label} · {len(items)}题', '']
+            topic_index.extend(f'- [{title(i)}](题目卡/{i}.md)' for i in items)
+            topic_index.append('')
+    supplements = ['## 2025 年补充资料', '', '[补充题面](../md/2025补充题面.md) · [补充参考答案](../md/2025补充参考答案.md)。两份资料沿用2025卷原题号。', '']
+    for name in ('专题索引.md', '解析索引.md'):
+        append_section(name, 2025, supplements)
+    append_section('专题索引.md', year, topic_index)
+    append_section('解析索引.md', year, answers)
+    manifest['source_questions'] = len(manifest['questions'])
+    emit('题库索引.json', json.dumps(manifest, ensure_ascii=False, indent=2))
+    for name in ('00_总任务板.md', '专题索引.md', '解析索引.md'):
+        folder = output_path(name).parent
+        prefix = BANK_FROM_DAYS + '/' if folder == ARCHIVE else ''
+        sources = relative(BASE / 'md', folder)
+        navigation = (f"全库{manifest['source_questions']}道真题，其中{year}卷{len(rows)}题。"
+                      f"[{year}独立卷题卡]({prefix}专题索引.md#paper-{year}) · [{year}解析情况]({prefix}解析索引.md#paper-{year}) · "
+                      f'[2025补充题面]({sources}/2025补充题面.md) · [2025补充参考答案]({sources}/2025补充参考答案.md)。下列旧D1—D30目录沿用截至2025卷的统计。')
+        text = index_text(name)
+        if navigation not in text:
+            heading, newline, body = text.partition('\n')
+            FILES[name] = heading + newline + '\n' + navigation + '\n' + body
+
+
+def validate(append_year=None):
     # 生成前验证所有本地链接和图片。锚点仅校验本题库内显式生成的ASCII锚点。
     links=0;images=0
+    generated = {output_path(name).resolve(): text for name, text in FILES.items()}
     for name,text in FILES.items():
-        base=(OUT/name).parent
+        base=output_path(name).parent
         targets=re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',text)
         targets+=re.findall(r'src=[\"\']([^\"\']+)[\"\']',text)
         for target in targets:
             if re.match(r'https?://',target):continue
             path,_,anchor=target.partition('#')
-            resolved=(base/path).resolve() if path else (OUT/name).resolve()
-            try:rel=str(resolved.relative_to(OUT.resolve())) .replace('\\','/')
-            except ValueError:rel=None
-            if rel in FILES:
-                if anchor:assert f'id="{anchor}"' in FILES[rel],(name,target,'missing internal anchor')
+            resolved=(base/path).resolve() if path else output_path(name).resolve()
+            if resolved in generated:
+                if anchor:assert f'id="{anchor}"' in generated[resolved],(name,target,'missing internal anchor')
             else:assert resolved.is_file(),(name,target,'missing target')
             links+=1
             if resolved.suffix.lower() in ['.jpg','.jpeg','.png']:images+=1
-    assert len([p for p in FILES if p.startswith('题目卡/')])==225
-    for n in range(1,31):assert f'D{n}.md' in FILES
-    print(json.dumps(dict(files=len(FILES),question_cards=225,days=30,local_links=links,image_references=images,pending=len(PENDING)),ensure_ascii=False))
+    manifest = json.loads(FILES['题库索引.json'])
+    for day in manifest['days']:
+        target = (OUT / day['file']).resolve()
+        assert target == ARCHIVE / f"D{day['day']}.md" and (target in generated or target.is_file()), day
+    items = manifest['questions']
+    assert len(items) == len(BY_ID) == manifest['source_questions']
+    assert {item['id'] for item in items} == set(BY_ID)
+    cards = sum(p.startswith('题目卡/') for p in FILES)
+    if append_year is None:
+        assert cards == len(items) + len(SUPP)
+        for n in range(1,31):assert f'D{n}.md' in FILES
+    else:
+        assert cards == sum(r['year'] == append_year for r in items)
+    print(json.dumps(dict(files=len(FILES),question_cards=cards,local_links=links,image_references=images),ensure_ascii=False))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--force',action='store_true');args=parser.parse_args()
-    build();validate()
-    existing=[p for p in FILES if (OUT/p).exists()]
-    if existing and not args.force:raise SystemExit('题库文件已存在，停止覆盖；如确认重新生成并已备份作答，可使用--force。')
-    for name,text in FILES.items():
-        dest=OUT/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text,encoding='utf-8')
-    print('已生成：'+str(OUT))
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--force', action='store_true')
+    mode.add_argument('--append-year', type=int, choices=[2026], help='仅新增本年题卡并追加到现有索引')
+    args = parser.parse_args()
+    if args.append_year is None:
+        build_legacy()
+        if any(r['year'] == 2026 for r in ROWS):
+            append_paper(2026)
+    else:
+        append_paper(args.append_year)
+    validate(args.append_year)
+    if args.append_year is None and not args.force and any(output_path(p).exists() for p in FILES):
+        raise SystemExit('题库已存在。追加2026卷请用 --append-year 2026。')
+    for name, text in FILES.items():
+        dest = output_path(name)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if args.append_year is not None and dest.exists():
+            if name.startswith('题目卡/'):
+                sync_card_score(dest, BY_ID[dest.stem]['score'])
+                continue
+            if dest.read_text(encoding='utf-8') == text:
+                continue
+        dest.write_text(text, encoding='utf-8')
+    print(f'题库：{OUT}；历史日程：{ARCHIVE}')

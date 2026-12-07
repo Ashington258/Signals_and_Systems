@@ -2,6 +2,14 @@
 from pathlib import Path
 from collections import Counter
 import json
+import math
+from fractions import Fraction
+
+SCORE_YEARS = range(2023, 2027)
+SCORE_NOTE = ('2023—2026按老师约数作训练估分。每年选择与填空按编号同价平分70分，计算大题按编号同价平分80分。'
+              '按未舍入的权重汇总，单题显示两位小数或分数。2022的11道混合题及更早各卷逐题分值留空。'
+              '卷面印刷标注另见[2026题面说明](../md/2026.md)。')
+REPORT = '[近五年高频考点分值覆盖](近五年高频考点分值覆盖.md)'
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT.parent / 'md'
@@ -248,6 +256,44 @@ DATA = r'''
 三-9|计算|1079|KIB|稳定条件求h(n)，卷积与Z变换两法求阶跃响应|参考解析一处把H的ROC写成Y的ROC；另有符号错漏
 '''
 
+def load_new_paper(year):
+    path = ROOT / f'{year}逐题.json'
+    records = json.loads(path.read_text(encoding='utf-8-sig'))
+    source_lines = (SRC / f'{year}.md').read_text(encoding='utf-8-sig').splitlines()
+    if not isinstance(records, list) or not records:
+        raise ValueError(f'{path.name} 须为非空题目数组')
+    rows = []
+    previous = 0
+    for r in records:
+        q = r['question']
+        line = r['line']
+        tags = r['tags']
+        score = r['score']
+        if not all(isinstance(s, str) and s.strip() for s in (q, r['kind'], r['summary'])):
+            raise ValueError(f'{year} {q} 的题号、题型或摘要缺失')
+        if type(line) is not int or not previous < line <= len(source_lines) or not source_lines[line-1].strip():
+            raise ValueError(f'{year} {q} 题干起始行错误：{line}')
+        if not isinstance(tags, list) or r['primary'] not in tags or set(tags) - TOPICS.keys() or len(tags) != len(set(tags)):
+            raise ValueError(f'{year} {q} 考点标记错误：{tags}')
+        if score is not None and (type(score) not in (int, float) or not math.isfinite(score) or score < 0):
+            raise ValueError(f'{year} {q} 参考分错误：{score}')
+        answer = r.get('answer_line')
+        if answer is not None and (type(answer) is not int or not 1 <= answer <= len(source_lines)):
+            raise ValueError(f'{year} {q} 解析行错误：{answer}')
+        rows.append(dict(r, year=year, source=f'../md/{year}.md', source_excerpt=source_lines[line-1]))
+        previous = line
+    return rows
+
+
+def table_cell(value):
+    return str(value).replace('|', r'\|').replace('\n', ' ')
+
+
+def count_row(label, group, kinds):
+    counts = Counter(r['kind'] for r in group)
+    return '| ' + ' | '.join(map(str, [label, *(counts[k] for k in kinds), len(group)])) + ' |'
+
+
 def build():
     rows = []
     year = None
@@ -265,52 +311,86 @@ def build():
                          primary=tags[0], tags=list(tags), summary=summary,
                          source=f'../md/{year}.md', source_excerpt=source_lines[lineno-1],
                          score=None, note=note))
-    assert len({(r['year'], r['question']) for r in rows}) == len(rows)
-    expected = {2012:12,2013:16,2014:12,2015:13,2017:12,2020:17,2021:14,2022:11,2023:39,2024:33,2025:35}
-    assert Counter(r['year'] for r in rows) == expected
+    rows.extend(load_new_paper(2026))
+    if len({(r['year'], r['question']) for r in rows}) != len(rows):
+        raise ValueError('同一年度有重复题号')
+    year_counts = Counter(r['year'] for r in rows)
+    years = sorted(year_counts)
+    weights = {}
+    for year in SCORE_YEARS:
+        paper = [r for r in rows if r['year'] == year]
+        counts = Counter(r['kind'] for r in paper)
+        if counts.keys() != {'选择', '填空', '计算'}:
+            raise ValueError(f'{year}题型不完整或含未定义的配分组：{counts}')
+        small = Fraction(70, counts['选择'] + counts['填空'])
+        large = Fraction(80, counts['计算'])
+        weights[year] = (counts, small, large)
+        for r in paper:
+            score = float(large if r['kind'] == '计算' else small)
+            if year == 2026 and r['score'] != score:
+                raise ValueError(f"{year}逐题.json {r['question']} 训练估分应为 {score}")
+            r['score'] = score
     (ROOT/'逐题编码.json').write_text(json.dumps({'topics':TOPICS,'questions':rows},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    lines = ['# 逐题考点索引', '', '由人工逐题编码生成。每个独立题号计1题，主考点互斥，附带考点可交叉；分值均未可靠取得，留空。', '',
-             '共214题。2017二-3至二-5按任务归为计算题，保留材料原编号；2022保留11道混合题。', '',
+    lines = ['# 逐题考点索引', '', '每个独立题号计1题，每题一个主考点，可以有多个附带考点。' + SCORE_NOTE, '', REPORT, '',
+             f'共{len(years)}份卷、{len(rows)}题。2025两份补充材料与原卷共用同一组题号。2017二-3至二-5按任务归为计算题，2022保留混合题。', '',
              '源文件定位以题号和行号为准；标准Markdown阅读器未必支持行号跳转。统计脚本不读取参考解析中的重复题干作为新题。','']
-    for year in expected:
-        lines += [f'## {year} 年', '', '| 题号 / 类型 / 源行 | 主考点 | 附带考点 | 具体任务 | 材料问题 |', '|---|---|---|---|---|']
+    for year in years:
+        lines += [f'## {year} 年', '']
+        if year == 2025:
+            lines += ['[补充题面](../md/2025补充题面.md) · [补充参考答案](../md/2025补充参考答案.md)', '']
+        lines += ['| 题号 / 类型 / 源行 | 主考点 | 附带考点 | 具体任务 | 材料问题 |' + (' 训练估分 |' if year in weights else ''),
+                  '|---|---|---|---|---|' + ('---:|' if year in weights else '')]
         for r in rows:
             if r['year'] != year: continue
             link=f"[{r['question']} · {r['kind']} · L{r['line']}](../md/{year}.md#L{r['line']})"
-            other='；'.join(TOPICS[t] for t in r['tags'][1:]) or '—'
-            lines += [f"| {link} | {TOPICS[r['primary']]} | {other} | {r['summary']} | {r['note'] or '—'} |"]
+            other='；'.join(TOPICS[t] for t in r['tags'] if t != r['primary']) or '—'
+            cells = [link, TOPICS[r['primary']], other, r['summary'], r['note'] or '—']
+            if year in weights:
+                cells.append(f"{r['score']:.2f}")
+            lines.append('| ' + ' | '.join(table_cell(v) for v in cells) + ' |')
         lines += ['']
     (ROOT/'逐题考点索引.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    recent = [r for r in rows if r['year'] >= 2023]
-    lines=['# 题型与考点统计表','','统计日期：2026-11-08。数据范围、口径和解释见[分析报告](考频分析与复习重点.md)。','','## 各年题型数量','','| 年份 | 选择 | 填空 | 画图 | 计算 | 混合简答/计算 | 合计 |','|---|---:|---:|---:|---:|---:|---:|']
-    for year in expected:
-        c=Counter(r['kind'] for r in rows if r['year']==year)
-        counts=[c[k] for k in ['选择','填空','画图','计算','混合简答/计算']]
-        lines += [f"| {year} | "+' | '.join(map(str,counts))+f' | {sum(counts)} |']
-    c=Counter(r['kind'] for r in rows)
-    lines += ['| 合计 | '+' | '.join(str(c[k]) for k in ['选择','填空','画图','计算','混合简答/计算'])+f' | {len(rows)} |','','## 主考点题数与考点触及频率','','主考点每题仅1类；触及包含主、次考点。年覆盖以每年是否至少触及1次计；比例不表示分值占比或未来命题概率。','','| 考点 | 全样本主考点题数/214 | 全样本触及题数 | 年覆盖/11 | 近三年主考点题数/107 | 近三年触及题数 | 近三年年覆盖/3 |','|---|---:|---:|---:|---:|---:|---:|']
+    recent_years = years[-3:]
+    recent = [r for r in rows if r['year'] in recent_years]
+    kinds = list(dict.fromkeys(['选择', '填空', '画图', '计算', '混合简答/计算'] + [r['kind'] for r in rows]))
+    lines = ['# 题型与考点统计表', '',
+             f'按[逐题编码](逐题编码.json)的年份、题号去重，共{len(years)}份卷、{len(rows)}题。近三份卷为' + '、'.join(map(str,recent_years)) + f'年，共{len(recent)}题。2025补充资料与原卷合并检索，每题只计一次。', '',
+             REPORT + ' · [逐题训练估分](逐题考点索引.md) · [截至2025卷的历史分析](考频分析与复习重点.md)', '',
+             '## 各年题型数量', '', '| 年份 | ' + ' | '.join(kinds) + ' | 合计 |', '|---|'+'---:|'*(len(kinds)+1)]
+    for year in years:
+        lines.append(count_row(year, [r for r in rows if r['year']==year], kinds))
+    lines += [count_row('合计', rows, kinds), '', '## 主考点题数与考点触及频率', '',
+              '每题只计一个主考点。触及涵盖主、次考点，同一年至少有一题触及就计为一年覆盖。百分比按题数计算。', '',
+              f'| 考点 | 全样本主考点题数/{len(rows)} | 全样本触及题数 | 年覆盖/{len(years)} | 近三份主考点题数/{len(recent)} | 近三份触及题数 | 近三份年覆盖/{len(recent_years)} |', '|---|---:|---:|---:|---:|---:|---:|']
     for t,name in TOPICS.items():
         prim=sum(r['primary']==t for r in rows)
         touched=[r for r in rows if t in r['tags']]
         rp=sum(r['primary']==t for r in recent)
         rt=[r for r in recent if t in r['tags']]
-        lines += [f'| {t} {name} | {prim} ({prim/len(rows):.1%}) | {len(touched)} | {len({r["year"] for r in touched})}/11 | {rp} ({rp/len(recent):.1%}) | {len(rt)} | {len({r["year"] for r in rt})}/3 |']
-    lines += ['','## 近三年题型×主考点题数','','以下每题只按主考点归类，横纵可相加。','','| 主考点 | 选择 | 填空 | 计算 | 合计 |','|---|---:|---:|---:|---:|']
+        lines += [f'| {t} {name} | {prim} ({prim/len(rows):.1%}) | {len(touched)} | {len({r["year"] for r in touched})}/{len(years)} | {rp} ({rp/len(recent):.1%}) | {len(rt)} | {len({r["year"] for r in rt})}/{len(recent_years)} |']
+    recent_kinds = [k for k in kinds if any(r['kind']==k for r in recent)]
+    lines += ['', '## 近三份卷题型×主考点题数', '', '每题只按主考点归类，横纵可相加。', '',
+              '| 主考点 | ' + ' | '.join(recent_kinds) + ' | 合计 |', '|---|' + '---:|'*(len(recent_kinds)+1)]
     for t, name in TOPICS.items():
-        c=Counter(r['kind'] for r in recent if r['primary']==t)
-        lines += [f'| {t} {name} | {c["选择"]} | {c["填空"]} | {c["计算"]} | {sum(c.values())} |']
-    lines += ['| 合计 | 44 | 37 | 26 | 107 |']
+        lines.append(count_row(f'{t} {name}', [r for r in recent if r['primary']==t], recent_kinds))
+    lines.append(count_row('合计', recent, recent_kinds))
     lines += ['','## 年份×考点触及题数','','单题可触及多个考点，横向相加通常大于该年总题数。','','| 年份 | '+' | '.join(TOPICS)+' |','|---|'+'---:|'*len(TOPICS)]
-    for year in expected:
+    for year in years:
         lines += [f'| {year} | '+' | '.join(str(sum(r['year']==year and t in r['tags'] for r in rows)) for t in TOPICS)+' |']
     discrete=lambda r: bool(set(r['tags']) & set('IJK'))
     lines += ['','## 离散系统的独立汇总','','同题不因同时标I/J/K而重复。','','| 年份 | 涉及离散系统题数 / 全卷题数 | 计算题中离散题数 / 计算题数 |','|---|---:|---:|']
-    for year in [2022,2023,2024,2025]:
+    for year in (y for y in years if y >= 2022):
         yr=[r for r in rows if r['year']==year]
         calc=[r for r in yr if r['kind']=='计算']
         lines += [f'| {year} | {sum(map(discrete,yr))}/{len(yr)} | '+(f'{sum(map(discrete,calc))}/{len(calc)}' if calc else '混合题不强拆')+' |']
+    lines += ['', '## 各年训练配分', '', SCORE_NOTE, '',
+              '| 年份 | 选择＋填空题数 | 小题单题 | 小题合计 | 计算题数 | 计算单题 | 计算合计 | 全卷 |',
+              '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for year, (counts, small, large) in weights.items():
+        n, m = counts['选择'] + counts['填空'], counts['计算']
+        lines.append(f'| {year} | {n} | {small} | {n * small} | {m} | {large} | {m * large} | {n * small + m * large} |')
     (ROOT/'题型与考点统计表.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    print(json.dumps({'questions':len(rows),'recent_questions':len(recent),'year_counts':expected,'primary_counts':Counter(r['primary'] for r in rows),'recent_primary_counts':Counter(r['primary'] for r in recent),'recent_discrete':sum(map(discrete,recent))},ensure_ascii=False,indent=2))
+    print(json.dumps({'questions':len(rows),'recent_questions':len(recent),'year_counts':year_counts,'primary_counts':Counter(r['primary'] for r in rows),'recent_primary_counts':Counter(r['primary'] for r in recent),'recent_discrete':sum(map(discrete,recent))},ensure_ascii=False,indent=2))
 
 if __name__ == '__main__':
     build()
