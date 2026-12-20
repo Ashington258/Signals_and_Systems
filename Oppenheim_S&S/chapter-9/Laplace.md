@@ -79,6 +79,17 @@ f(t)&\longleftrightarrow&F(s)\\
 }
 $$
 
+### 初值定理与终值定理
+
+$$
+\boxed{
+\begin{aligned}
+\text{初值定理}\quad f(0^+) &= \lim_{s\to+\infty}sF_+(s) \\[5pt]
+\text{终值定理}\quad f(\infty) &= \lim_{s\to0^+}sF_+(s)
+\end{aligned}
+}
+$$
+
 ### 时移—指数对偶
 
 $$
