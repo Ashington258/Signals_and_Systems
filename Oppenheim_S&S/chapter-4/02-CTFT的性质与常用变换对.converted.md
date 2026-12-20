@@ -1,4 +1,14 @@
-# 连续时间傅里叶变换
+---
+author:
+- name: Ashington
+  affilnum: 1
+affiliation:
+- num: 1
+  name: Wuhan Textile University
+  email: Ashington258@proton.me
+date: '2026-12-15'
+---
+# CTFT 的性质与常用变换对
 
 ## 定义与存在条件
 
@@ -13,7 +23,7 @@ $\int_{-\infty}^{\infty}\lvert f(t)\rvert\,dt<\infty$ 是正变换作为普通�
 
 ## 常用双边变换对
 
-记 $u(t)$ 为单位阶跃，$\delta(t)$ 为单位冲激。沿用华师 838 真题参考解析的门函数记号 $G_\tau(t)$：下标 $\tau>0$ 表示**全宽**，中心在原点，高为 1。即 $\lvert t\rvert<\tau/2$ 时取 1，$\lvert t\rvert>\tau/2$ 时取 0。频域同理，$G_{2W}(\omega)$ 的左右边界是 $-W$ 和 $W$。端点取值不影响变换积分。[2021 二-2 解析](../../databese/华中师范838/md/2021.md#L196) · [2020 一-3 解析](../../databese/华中师范838/md/2020.md#L99)
+记 $u(t)$ 为单位阶跃，$\delta(t)$ 为单位冲激。门函数记号 $G_\tau(t)$ 的下标 $\tau>0$ 表示**全宽**，中心在原点，高为 1。即 $\lvert t\rvert<\tau/2$ 时取 1，$\lvert t\rvert>\tau/2$ 时取 0。频域同理，$G_{2W}(\omega)$ 的左右边界是 $-W$ 和 $W$。端点取值不影响变换积分。
 
 | 时域 $f(t)$ | 频域 $F(\omega)$ | 核对 |
 | --- | --- | --- |
@@ -131,24 +141,4 @@ $$
 
 取 $a=-1$ 得时间反转 $f(-t)\leftrightarrow F(-\omega)$。结合共轭性质 $f^*(t)\leftrightarrow F^*(-\omega)$，可知实信号满足 $F(-\omega)=F^*(\omega)$；实偶信号的谱实偶，实奇信号的谱纯虚奇。
 
-## 周期信号：从单周期波形到冲激谱
-
-设 $f_T(t)$ 的周期为 $T_1$，$\omega_1=2\pi/T_1$。在原时间轴上截取一个完整周期，其余处置零，得 $f_0(t)$。记单周期片段的变换为 $F_0(\omega)$，周期信号的复指数级数系数为 $F_n$。
-
-$$
-\boxed{
-f_T(t)\xrightarrow{\text{截取一周期}}f_0(t)
-\xrightarrow{\mathcal F}F_0(\omega)
-\xrightarrow{\omega=n\omega_1,\;\div T_1}F_n
-}
-$$
-
-| 题目所求 | 写到哪一步 |
-| --- | --- |
-| **级数系数** | $F_n=\dfrac{1}{T_1}\displaystyle\int_{b}^{b+T_1} f_T(t)e^{-jn\omega_1t}\,dt=\dfrac{1}{T_1}F_0(n\omega_1)$，$n\in\mathbb Z$ |
-| **级数表示** | $f_T(t)=\displaystyle\sum_{n=-\infty}^{\infty}F_n e^{jn\omega_1t}$ |
-| **傅里叶变换** | $F_T(\omega)=2\pi\displaystyle\sum_{n=-\infty}^{\infty}F_n\delta(\omega-n\omega_1)$ |
-
-给有限个正弦或复指数时，直接展开读 $F_n$；给周期重复的矩形或三角脉冲时，用已知的单脉冲变换取样；给一般分段波形时，直接在一个周期内积分。若已知 $F_T(\omega)$，将第 $n$ 根冲激的权重除以 $2\pi$ 即得 $F_n$。
-
-**真题核对**　周期单位冲激串在以零为中心的一个周期内只有 $\delta(t)$，故 $F_0(\omega)=1$，所有 $F_n=1/T_1$。题目若接着问变换，每根谱线权重为 $2\pi/T_1$。[2012 一-3](../../databese/华中师范838/专题题库/题目卡/2012-1-3.md)
+周期信号的单周期截取法、冲激谱与自检见[CTFS 与 CTFT 的关系](./03-CTFS与CTFT的关系.md)。
